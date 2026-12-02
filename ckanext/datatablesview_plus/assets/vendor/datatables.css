@@ -4,102 +4,181 @@
  *
  * To rebuild or modify this file with the latest versions of the included
  * software please visit:
- *   https://datatables.net/download/#bs/jszip-3.10.1/pdfmake-0.2.7/dt-1.13.8/b-2.4.2/b-colvis-2.4.2/b-html5-2.4.2/b-print-2.4.2/cr-1.7.0/date-1.5.1/fc-4.3.0/fh-3.4.0/kt-2.11.0/r-2.5.0/sc-2.3.0/sb-1.6.0/sl-1.7.0/sr-1.3.0
+ *   https://datatables.net/download/#bs/dt-3.1.6/b-4.1.4/cr-3.1.2/date-2.2.0/fc-6.1.2/fh-5.1.2/kt-3.1.2/r-4.1.1/sc-3.1.1/sl-4.1.1
  *
  * Included libraries:
- *   JSZip 3.10.1, pdfmake 0.2.7, DataTables 1.13.8, Buttons 2.4.2, Column visibility 2.4.2, HTML5 export 2.4.2, Print view 2.4.2, ColReorder 1.7.0, DateTime 1.5.1, FixedColumns 4.3.0, FixedHeader 3.4.0, KeyTable 2.11.0, Responsive 2.5.0, Scroller 2.3.0, SearchBuilder 1.6.0, Select 1.7.0, StateRestore 1.3.0
+ *   DataTables 3.1.6, Buttons 4.1.4, ColReorder 3.1.2, DateTime 2.2.0, FixedColumns 6.1.2, FixedHeader 5.1.2, KeyTable 3.1.2, Responsive 4.1.1, Scroller 3.1.1, Select 4.1.1
  */
 
-@charset "UTF-8";
+/*! DataTables Bootstrap 3 integration
+ * © SpryMedia Ltd - datatables.net/license
+ */
 :root {
-  --dt-row-selected: 0, 136, 204;
-  --dt-row-selected-text: 255, 255, 255;
-  --dt-row-selected-link: 9, 10, 11;
-  --dt-row-stripe: 0, 0, 0;
-  --dt-row-hover: 0, 0, 0;
-  --dt-column-ordering: 0, 0, 0;
-  --dt-html-background: white;
+  --dt_background-selected: 13, 110, 253;
+  --dt_color-selected: 255, 255, 255;
+  --dt_link_color-selected: 228, 228, 228;
+  --dt-row_background: transparent;
+  --dt-row_background-selected: var(--dt_background-selected);
+  --dt-row-text_color-selected: var(--dt_color-selected);
+  --dt-row-link_color-selected: var(--dt_link_color-selected);
+  --dt-row_background-stripe: 0, 0, 0;
+  --dt-row_background-hover: 0, 0, 0;
+  --dt-column-ordering_background: 0, 0, 0;
+  --dt-header-cell_align-items: center;
+  --dt-header-cell_vertical-align: middle;
+  --dt-html_background: white;
 }
 :root.dark {
-  --dt-html-background: rgb(33, 37, 41);
+  --dt-html_background: rgb(33, 37, 41);
 }
 
-table.dataTable td.dt-control {
+table.dataTable tbody td.dt-control {
   text-align: center;
   cursor: pointer;
 }
-table.dataTable td.dt-control:before {
+table.dataTable tbody td.dt-control:before {
   display: inline-block;
-  color: rgba(0, 0, 0, 0.5);
-  content: "▶";
+  box-sizing: border-box;
+  content: "";
+  border-top: 5px solid transparent;
+  border-left: 10px solid rgba(0, 0, 0, 0.5);
+  border-bottom: 5px solid transparent;
+  border-right: 0px solid transparent;
 }
-table.dataTable tr.dt-hasChild td.dt-control:before {
-  content: "▼";
+table.dataTable tbody tr.dt-hasChild td.dt-control:before {
+  border-top: 10px solid rgba(0, 0, 0, 0.5);
+  border-left: 5px solid transparent;
+  border-bottom: 0px solid transparent;
+  border-right: 5px solid transparent;
 }
 
-html.dark table.dataTable td.dt-control:before {
-  color: rgba(255, 255, 255, 0.5);
+:root.dark table.dataTable td.dt-control:before,
+:root[data-bs-theme=dark] table.dataTable td.dt-control:before,
+:root[data-theme=dark] table.dataTable td.dt-control:before {
+  border-left-color: rgba(255, 255, 255, 0.5);
 }
-html.dark table.dataTable tr.dt-hasChild td.dt-control:before {
-  color: rgba(255, 255, 255, 0.5);
+:root.dark table.dataTable tr.dt-hasChild td.dt-control:before,
+:root[data-bs-theme=dark] table.dataTable tr.dt-hasChild td.dt-control:before,
+:root[data-theme=dark] table.dataTable tr.dt-hasChild td.dt-control:before {
+  border-top-color: rgba(255, 255, 255, 0.5);
+  border-left-color: transparent;
 }
 
-table.dataTable thead > tr > th.sorting, table.dataTable thead > tr > th.sorting_asc, table.dataTable thead > tr > th.sorting_desc, table.dataTable thead > tr > th.sorting_asc_disabled, table.dataTable thead > tr > th.sorting_desc_disabled,
-table.dataTable thead > tr > td.sorting,
-table.dataTable thead > tr > td.sorting_asc,
-table.dataTable thead > tr > td.sorting_desc,
-table.dataTable thead > tr > td.sorting_asc_disabled,
-table.dataTable thead > tr > td.sorting_desc_disabled {
-  cursor: pointer;
+div.dt-scroll {
+  width: 100%;
+}
+
+div.dt-scroll-body thead tr,
+div.dt-scroll-body tfoot tr {
+  height: 0;
+}
+div.dt-scroll-body thead tr th, div.dt-scroll-body thead tr td,
+div.dt-scroll-body tfoot tr th,
+div.dt-scroll-body tfoot tr td {
+  height: 0 !important;
+  padding-top: 0px !important;
+  padding-bottom: 0px !important;
+  border-top-width: 0px !important;
+  border-bottom-width: 0px !important;
+}
+div.dt-scroll-body thead tr th div.dt-scroll-sizing, div.dt-scroll-body thead tr td div.dt-scroll-sizing,
+div.dt-scroll-body tfoot tr th div.dt-scroll-sizing,
+div.dt-scroll-body tfoot tr td div.dt-scroll-sizing {
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+/*! DataTables Bootstrap 3 integration
+ * © SpryMedia Ltd - datatables.net/license
+ */
+:root {
+  --dt-order-arrow_color: rgb(51, 51, 51);
+  --dt-order-arrow_color-current: rgb(51, 51, 51);
+  --dt-order-arrow-height: 7px;
+  --dt-order-arrow_opacity: 0.125;
+  --dt-order-arrow_opacity-current: 0.65;
+  --dt-order-arrow-width: 8px;
+  --dt-order-arrow-gap: 1px;
+  --dt-order-header_outline-hover: 2px solid rgba(0, 0, 0, 0.05);
+}
+:root.dark, :root[data-bs-theme=dark], :root[data-theme=dark] {
+  --dt-order-arrow_color: rgb(229, 233, 238);
+  --dt-order-arrow_color-current: rgb(229, 233, 238);
+  --dt-order-header_outline-hover: 2px solid rgba(255, 255, 255, 0.05);
+}
+
+table.dataTable thead > tr > th:active,
+table.dataTable thead > tr > td:active {
+  outline: none;
+}
+table.dataTable thead > tr > th.dt-orderable-asc .dt-column-order:before, table.dataTable thead > tr > th.dt-ordering-asc .dt-column-order:before,
+table.dataTable thead > tr > td.dt-orderable-asc .dt-column-order:before,
+table.dataTable thead > tr > td.dt-ordering-asc .dt-column-order:before {
+  bottom: calc(50% + var(--dt-order-arrow-gap));
+  border-bottom: var(--dt-order-arrow-height) solid var(--dt-order-arrow_color);
+  border-left: calc(var(--dt-order-arrow-width) / 2) solid transparent;
+  border-right: calc(var(--dt-order-arrow-width) / 2) solid transparent;
+}
+table.dataTable thead > tr > th.dt-orderable-desc .dt-column-order:after, table.dataTable thead > tr > th.dt-ordering-desc .dt-column-order:after,
+table.dataTable thead > tr > td.dt-orderable-desc .dt-column-order:after,
+table.dataTable thead > tr > td.dt-ordering-desc .dt-column-order:after {
+  top: calc(50% + 1px);
+  border-top: var(--dt-order-arrow-height) solid var(--dt-order-arrow_color);
+  border-left: calc(var(--dt-order-arrow-width) / 2) solid transparent;
+  border-right: calc(var(--dt-order-arrow-width) / 2) solid transparent;
+}
+table.dataTable thead > tr > th.dt-orderable-asc .dt-column-order, table.dataTable thead > tr > th.dt-orderable-desc .dt-column-order, table.dataTable thead > tr > th.dt-ordering-asc .dt-column-order, table.dataTable thead > tr > th.dt-ordering-desc .dt-column-order,
+table.dataTable thead > tr > td.dt-orderable-asc .dt-column-order,
+table.dataTable thead > tr > td.dt-orderable-desc .dt-column-order,
+table.dataTable thead > tr > td.dt-ordering-asc .dt-column-order,
+table.dataTable thead > tr > td.dt-ordering-desc .dt-column-order {
   position: relative;
-  padding-right: 26px;
+  width: var(--dt-order-arrow-width);
+  align-self: stretch;
 }
-table.dataTable thead > tr > th.sorting:before, table.dataTable thead > tr > th.sorting:after, table.dataTable thead > tr > th.sorting_asc:before, table.dataTable thead > tr > th.sorting_asc:after, table.dataTable thead > tr > th.sorting_desc:before, table.dataTable thead > tr > th.sorting_desc:after, table.dataTable thead > tr > th.sorting_asc_disabled:before, table.dataTable thead > tr > th.sorting_asc_disabled:after, table.dataTable thead > tr > th.sorting_desc_disabled:before, table.dataTable thead > tr > th.sorting_desc_disabled:after,
-table.dataTable thead > tr > td.sorting:before,
-table.dataTable thead > tr > td.sorting:after,
-table.dataTable thead > tr > td.sorting_asc:before,
-table.dataTable thead > tr > td.sorting_asc:after,
-table.dataTable thead > tr > td.sorting_desc:before,
-table.dataTable thead > tr > td.sorting_desc:after,
-table.dataTable thead > tr > td.sorting_asc_disabled:before,
-table.dataTable thead > tr > td.sorting_asc_disabled:after,
-table.dataTable thead > tr > td.sorting_desc_disabled:before,
-table.dataTable thead > tr > td.sorting_desc_disabled:after {
+table.dataTable thead > tr > th.dt-orderable-asc .dt-column-order:before, table.dataTable thead > tr > th.dt-orderable-asc .dt-column-order:after, table.dataTable thead > tr > th.dt-orderable-desc .dt-column-order:before, table.dataTable thead > tr > th.dt-orderable-desc .dt-column-order:after, table.dataTable thead > tr > th.dt-ordering-asc .dt-column-order:before, table.dataTable thead > tr > th.dt-ordering-asc .dt-column-order:after, table.dataTable thead > tr > th.dt-ordering-desc .dt-column-order:before, table.dataTable thead > tr > th.dt-ordering-desc .dt-column-order:after,
+table.dataTable thead > tr > td.dt-orderable-asc .dt-column-order:before,
+table.dataTable thead > tr > td.dt-orderable-asc .dt-column-order:after,
+table.dataTable thead > tr > td.dt-orderable-desc .dt-column-order:before,
+table.dataTable thead > tr > td.dt-orderable-desc .dt-column-order:after,
+table.dataTable thead > tr > td.dt-ordering-asc .dt-column-order:before,
+table.dataTable thead > tr > td.dt-ordering-asc .dt-column-order:after,
+table.dataTable thead > tr > td.dt-ordering-desc .dt-column-order:before,
+table.dataTable thead > tr > td.dt-ordering-desc .dt-column-order:after {
   position: absolute;
   display: block;
-  opacity: 0.125;
-  right: 10px;
-  line-height: 9px;
-  font-size: 0.8em;
+  content: " ";
+  height: 0;
+  width: 0;
+  left: 0;
+  color: var(--dt-order-arrow_color);
+  opacity: var(--dt-order-arrow_opacity);
 }
-table.dataTable thead > tr > th.sorting:before, table.dataTable thead > tr > th.sorting_asc:before, table.dataTable thead > tr > th.sorting_desc:before, table.dataTable thead > tr > th.sorting_asc_disabled:before, table.dataTable thead > tr > th.sorting_desc_disabled:before,
-table.dataTable thead > tr > td.sorting:before,
-table.dataTable thead > tr > td.sorting_asc:before,
-table.dataTable thead > tr > td.sorting_desc:before,
-table.dataTable thead > tr > td.sorting_asc_disabled:before,
-table.dataTable thead > tr > td.sorting_desc_disabled:before {
-  bottom: 50%;
-  content: "▲";
-  content: "▲"/"";
+table.dataTable thead > tr > th.dt-orderable-asc, table.dataTable thead > tr > th.dt-orderable-desc,
+table.dataTable thead > tr > td.dt-orderable-asc,
+table.dataTable thead > tr > td.dt-orderable-desc {
+  cursor: pointer;
 }
-table.dataTable thead > tr > th.sorting:after, table.dataTable thead > tr > th.sorting_asc:after, table.dataTable thead > tr > th.sorting_desc:after, table.dataTable thead > tr > th.sorting_asc_disabled:after, table.dataTable thead > tr > th.sorting_desc_disabled:after,
-table.dataTable thead > tr > td.sorting:after,
-table.dataTable thead > tr > td.sorting_asc:after,
-table.dataTable thead > tr > td.sorting_desc:after,
-table.dataTable thead > tr > td.sorting_asc_disabled:after,
-table.dataTable thead > tr > td.sorting_desc_disabled:after {
-  top: 50%;
-  content: "▼";
-  content: "▼"/"";
+table.dataTable thead > tr > th.dt-orderable-asc:hover, table.dataTable thead > tr > th.dt-orderable-desc:hover,
+table.dataTable thead > tr > td.dt-orderable-asc:hover,
+table.dataTable thead > tr > td.dt-orderable-desc:hover {
+  outline: var(--dt-order-header_outline-hover);
+  outline-offset: -2px;
 }
-table.dataTable thead > tr > th.sorting_asc:before, table.dataTable thead > tr > th.sorting_desc:after,
-table.dataTable thead > tr > td.sorting_asc:before,
-table.dataTable thead > tr > td.sorting_desc:after {
-  opacity: 0.6;
+table.dataTable thead > tr > th.dt-ordering-asc .dt-column-order:before,
+table.dataTable thead > tr > td.dt-ordering-asc .dt-column-order:before {
+  border-bottom-color: var(--dt-order-arrow_color-current);
+  opacity: var(--dt-order-arrow_opacity-current);
 }
-table.dataTable thead > tr > th.sorting_desc_disabled:after, table.dataTable thead > tr > th.sorting_asc_disabled:before,
-table.dataTable thead > tr > td.sorting_desc_disabled:after,
-table.dataTable thead > tr > td.sorting_asc_disabled:before {
+table.dataTable thead > tr > th.dt-ordering-desc .dt-column-order:after,
+table.dataTable thead > tr > td.dt-ordering-desc .dt-column-order:after {
+  border-top-color: var(--dt-order-arrow_color-current);
+  opacity: var(--dt-order-arrow_opacity-current);
+}
+table.dataTable thead > tr > th.dt-orderable-none:not(.dt-ordering-asc, .dt-ordering-desc) .dt-column-order:empty, table.dataTable thead > tr > th.sorting_desc_disabled .dt-column-order:after, table.dataTable thead > tr > th.sorting_asc_disabled .dt-column-order:before,
+table.dataTable thead > tr > td.dt-orderable-none:not(.dt-ordering-asc, .dt-ordering-desc) .dt-column-order:empty,
+table.dataTable thead > tr > td.sorting_desc_disabled .dt-column-order:after,
+table.dataTable thead > tr > td.sorting_asc_disabled .dt-column-order:before {
   display: none;
 }
 table.dataTable thead > tr > th:active,
@@ -107,52 +186,101 @@ table.dataTable thead > tr > td:active {
   outline: none;
 }
 
-div.dataTables_scrollBody > table.dataTable > thead > tr > th:before, div.dataTables_scrollBody > table.dataTable > thead > tr > th:after,
-div.dataTables_scrollBody > table.dataTable > thead > tr > td:before,
-div.dataTables_scrollBody > table.dataTable > thead > tr > td:after {
+table.dataTable thead > tr > th div.dt-column-header,
+table.dataTable thead > tr > th div.dt-column-footer,
+table.dataTable thead > tr > td div.dt-column-header,
+table.dataTable thead > tr > td div.dt-column-footer,
+table.dataTable tfoot > tr > th div.dt-column-header,
+table.dataTable tfoot > tr > th div.dt-column-footer,
+table.dataTable tfoot > tr > td div.dt-column-header,
+table.dataTable tfoot > tr > td div.dt-column-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: var(--dt-header-cell_align-items);
+  gap: 4px;
+}
+table.dataTable thead > tr > th div.dt-column-header .dt-column-title,
+table.dataTable thead > tr > th div.dt-column-footer .dt-column-title,
+table.dataTable thead > tr > td div.dt-column-header .dt-column-title,
+table.dataTable thead > tr > td div.dt-column-footer .dt-column-title,
+table.dataTable tfoot > tr > th div.dt-column-header .dt-column-title,
+table.dataTable tfoot > tr > th div.dt-column-footer .dt-column-title,
+table.dataTable tfoot > tr > td div.dt-column-header .dt-column-title,
+table.dataTable tfoot > tr > td div.dt-column-footer .dt-column-title {
+  flex-grow: 1;
+}
+table.dataTable thead > tr > th div.dt-column-header .dt-column-title:empty,
+table.dataTable thead > tr > th div.dt-column-footer .dt-column-title:empty,
+table.dataTable thead > tr > td div.dt-column-header .dt-column-title:empty,
+table.dataTable thead > tr > td div.dt-column-footer .dt-column-title:empty,
+table.dataTable tfoot > tr > th div.dt-column-header .dt-column-title:empty,
+table.dataTable tfoot > tr > th div.dt-column-footer .dt-column-title:empty,
+table.dataTable tfoot > tr > td div.dt-column-header .dt-column-title:empty,
+table.dataTable tfoot > tr > td div.dt-column-footer .dt-column-title:empty {
   display: none;
 }
 
-div.dataTables_processing {
+div.dt-scroll-body > table.dataTable > thead > tr > th,
+div.dt-scroll-body > table.dataTable > thead > tr > td {
+  overflow: hidden;
+}
+
+:root.dark table.dataTable thead > tr > th.dt-orderable-asc:hover, :root.dark table.dataTable thead > tr > th.dt-orderable-desc:hover,
+:root.dark table.dataTable thead > tr > td.dt-orderable-asc:hover,
+:root.dark table.dataTable thead > tr > td.dt-orderable-desc:hover,
+:root[data-bs-theme=dark] table.dataTable thead > tr > th.dt-orderable-asc:hover,
+:root[data-bs-theme=dark] table.dataTable thead > tr > th.dt-orderable-desc:hover,
+:root[data-bs-theme=dark] table.dataTable thead > tr > td.dt-orderable-asc:hover,
+:root[data-bs-theme=dark] table.dataTable thead > tr > td.dt-orderable-desc:hover {
+  outline: var(--dt-order-header_outline-hover);
+}
+
+/*! DataTables Bootstrap 3 integration
+ * © SpryMedia Ltd - datatables.net/license
+ */
+:root {
+  --dt-processing-circle_background: var(--dt_background-selected);
+}
+
+div.dt-processing {
   position: absolute;
   top: 50%;
   left: 50%;
   width: 200px;
   margin-left: -100px;
-  margin-top: -26px;
+  margin-top: -22px;
   text-align: center;
   padding: 2px;
   z-index: 10;
 }
-div.dataTables_processing > div:last-child {
+div.dt-processing > div:last-child {
   position: relative;
   width: 80px;
   height: 15px;
   margin: 1em auto;
 }
-div.dataTables_processing > div:last-child > div {
+div.dt-processing > div:last-child > div {
   position: absolute;
   top: 0;
   width: 13px;
   height: 13px;
   border-radius: 50%;
-  background: rgb(0, 136, 204);
-  background: rgb(var(--dt-row-selected));
+  background: rgb(var(--dt-processing-circle_background));
   animation-timing-function: cubic-bezier(0, 1, 1, 0);
 }
-div.dataTables_processing > div:last-child > div:nth-child(1) {
+div.dt-processing > div:last-child > div:nth-child(1) {
   left: 8px;
   animation: datatables-loader-1 0.6s infinite;
 }
-div.dataTables_processing > div:last-child > div:nth-child(2) {
+div.dt-processing > div:last-child > div:nth-child(2) {
   left: 8px;
   animation: datatables-loader-2 0.6s infinite;
 }
-div.dataTables_processing > div:last-child > div:nth-child(3) {
+div.dt-processing > div:last-child > div:nth-child(3) {
   left: 32px;
   animation: datatables-loader-2 0.6s infinite;
 }
-div.dataTables_processing > div:last-child > div:nth-child(4) {
+div.dt-processing > div:last-child > div:nth-child(4) {
   left: 56px;
   animation: datatables-loader-3 0.6s infinite;
 }
@@ -184,38 +312,89 @@ div.dataTables_processing > div:last-child > div:nth-child(4) {
 table.dataTable.nowrap th, table.dataTable.nowrap td {
   white-space: nowrap;
 }
+table.dataTable th,
+table.dataTable td {
+  box-sizing: border-box;
+}
+table.dataTable th.dt-type-numeric, table.dataTable th.dt-type-date,
+table.dataTable td.dt-type-numeric,
+table.dataTable td.dt-type-date {
+  text-align: right;
+}
+table.dataTable th.dt-type-numeric div.dt-column-header,
+table.dataTable th.dt-type-numeric div.dt-column-footer, table.dataTable th.dt-type-date div.dt-column-header,
+table.dataTable th.dt-type-date div.dt-column-footer,
+table.dataTable td.dt-type-numeric div.dt-column-header,
+table.dataTable td.dt-type-numeric div.dt-column-footer,
+table.dataTable td.dt-type-date div.dt-column-header,
+table.dataTable td.dt-type-date div.dt-column-footer {
+  flex-direction: row-reverse;
+}
 table.dataTable th.dt-left,
 table.dataTable td.dt-left {
   text-align: left;
 }
+table.dataTable th.dt-left div.dt-column-header,
+table.dataTable th.dt-left div.dt-column-footer,
+table.dataTable td.dt-left div.dt-column-header,
+table.dataTable td.dt-left div.dt-column-footer {
+  flex-direction: row;
+}
 table.dataTable th.dt-center,
-table.dataTable td.dt-center,
-table.dataTable td.dataTables_empty {
+table.dataTable td.dt-center {
   text-align: center;
 }
 table.dataTable th.dt-right,
 table.dataTable td.dt-right {
   text-align: right;
 }
+table.dataTable th.dt-right div.dt-column-header,
+table.dataTable th.dt-right div.dt-column-footer,
+table.dataTable td.dt-right div.dt-column-header,
+table.dataTable td.dt-right div.dt-column-footer {
+  flex-direction: row-reverse;
+}
 table.dataTable th.dt-justify,
 table.dataTable td.dt-justify {
   text-align: justify;
 }
+table.dataTable th.dt-justify div.dt-column-header,
+table.dataTable th.dt-justify div.dt-column-footer,
+table.dataTable td.dt-justify div.dt-column-header,
+table.dataTable td.dt-justify div.dt-column-footer {
+  flex-direction: row;
+}
 table.dataTable th.dt-nowrap,
 table.dataTable td.dt-nowrap {
   white-space: nowrap;
+}
+table.dataTable th.dt-empty,
+table.dataTable td.dt-empty {
+  text-align: center;
+  vertical-align: top;
 }
 table.dataTable thead th,
 table.dataTable thead td,
 table.dataTable tfoot th,
 table.dataTable tfoot td {
   text-align: left;
+  vertical-align: var(--dt-header-cell_vertical-align);
 }
 table.dataTable thead th.dt-head-left,
 table.dataTable thead td.dt-head-left,
 table.dataTable tfoot th.dt-head-left,
 table.dataTable tfoot td.dt-head-left {
   text-align: left;
+}
+table.dataTable thead th.dt-head-left div.dt-column-header,
+table.dataTable thead th.dt-head-left div.dt-column-footer,
+table.dataTable thead td.dt-head-left div.dt-column-header,
+table.dataTable thead td.dt-head-left div.dt-column-footer,
+table.dataTable tfoot th.dt-head-left div.dt-column-header,
+table.dataTable tfoot th.dt-head-left div.dt-column-footer,
+table.dataTable tfoot td.dt-head-left div.dt-column-header,
+table.dataTable tfoot td.dt-head-left div.dt-column-footer {
+  flex-direction: row;
 }
 table.dataTable thead th.dt-head-center,
 table.dataTable thead td.dt-head-center,
@@ -229,11 +408,31 @@ table.dataTable tfoot th.dt-head-right,
 table.dataTable tfoot td.dt-head-right {
   text-align: right;
 }
+table.dataTable thead th.dt-head-right div.dt-column-header,
+table.dataTable thead th.dt-head-right div.dt-column-footer,
+table.dataTable thead td.dt-head-right div.dt-column-header,
+table.dataTable thead td.dt-head-right div.dt-column-footer,
+table.dataTable tfoot th.dt-head-right div.dt-column-header,
+table.dataTable tfoot th.dt-head-right div.dt-column-footer,
+table.dataTable tfoot td.dt-head-right div.dt-column-header,
+table.dataTable tfoot td.dt-head-right div.dt-column-footer {
+  flex-direction: row-reverse;
+}
 table.dataTable thead th.dt-head-justify,
 table.dataTable thead td.dt-head-justify,
 table.dataTable tfoot th.dt-head-justify,
 table.dataTable tfoot td.dt-head-justify {
   text-align: justify;
+}
+table.dataTable thead th.dt-head-justify div.dt-column-header,
+table.dataTable thead th.dt-head-justify div.dt-column-footer,
+table.dataTable thead td.dt-head-justify div.dt-column-header,
+table.dataTable thead td.dt-head-justify div.dt-column-footer,
+table.dataTable tfoot th.dt-head-justify div.dt-column-header,
+table.dataTable tfoot th.dt-head-justify div.dt-column-footer,
+table.dataTable tfoot td.dt-head-justify div.dt-column-header,
+table.dataTable tfoot td.dt-head-justify div.dt-column-footer {
+  flex-direction: row;
 }
 table.dataTable thead th.dt-head-nowrap,
 table.dataTable thead td.dt-head-nowrap,
@@ -262,93 +461,155 @@ table.dataTable tbody td.dt-body-nowrap {
   white-space: nowrap;
 }
 
-table.dataTable {
-  clear: both;
-  margin-top: 6px !important;
-  margin-bottom: 6px !important;
-  max-width: none !important;
-  border-collapse: separate !important;
-}
-table.dataTable td,
-table.dataTable th {
-  -webkit-box-sizing: content-box;
-  box-sizing: content-box;
-}
-table.dataTable td.dataTables_empty,
-table.dataTable th.dataTables_empty {
-  text-align: center;
-}
-table.dataTable.nowrap th,
-table.dataTable.nowrap td {
-  white-space: nowrap;
-}
-table.dataTable.table-striped > tbody > tr:nth-of-type(2n+1) {
-  background-color: transparent;
-}
-table.dataTable > tbody > tr {
-  background-color: transparent;
-}
-table.dataTable > tbody > tr.selected > * {
-  box-shadow: inset 0 0 0 9999px rgb(0, 136, 204);
-  box-shadow: inset 0 0 0 9999px rgb(var(--dt-row-selected));
-  color: rgb(255, 255, 255);
-  color: rgb(var(--dt-row-selected-text));
-}
-table.dataTable > tbody > tr.selected a {
-  color: rgb(9, 10, 11);
-  color: rgb(var(--dt-row-selected-link));
-}
-table.dataTable.table-striped > tbody > tr.odd > * {
-  box-shadow: inset 0 0 0 9999px rgba(var(--dt-row-stripe), 0.023);
-}
-table.dataTable.table-striped > tbody > tr.odd.selected > * {
-  box-shadow: inset 0 0 0 9999px rgba(0, 136, 204, 0.923);
-  box-shadow: inset 0 0 0 9999px rgba(var(--dt-row-selected), 0.923);
-}
-table.dataTable.table-hover > tbody > tr:hover > * {
-  box-shadow: inset 0 0 0 9999px rgba(var(--dt-row-hover), 0.075);
-}
-table.dataTable.table-hover > tbody > tr.selected:hover > * {
-  box-shadow: inset 0 0 0 9999px rgba(0, 136, 204, 0.975);
-  box-shadow: inset 0 0 0 9999px rgba(var(--dt-row-selected), 0.975);
+:root {
+  --dt_background-selected: 0, 136, 204;
 }
 
-div.dataTables_wrapper div.dataTables_length label {
+table.table.dataTable {
+  clear: both;
+  margin-top: 0;
+  margin-bottom: 0;
+  max-width: none;
+}
+table.table.dataTable.table-striped > tbody > tr:nth-of-type(2n+1) {
+  background-color: transparent;
+}
+table.table.dataTable > tbody > tr {
+  background-color: var(--dt-row_background);
+}
+table.table.dataTable > tbody > tr.selected > * {
+  box-shadow: inset 0 0 0 9999px rgb(var(--dt-row_background-selected));
+  color: rgb(var(--dt-row-text_color-selected));
+}
+table.table.dataTable > tbody > tr.selected a {
+  color: rgb(var(--dt-row-link_color-selected));
+}
+table.table.dataTable.table-striped > tbody > tr:nth-of-type(2n+1) > * {
+  box-shadow: inset 0 0 0 9999px rgba(var(--dt-row_background-stripe), 0.05);
+}
+table.table.dataTable.table-striped > tbody > tr:nth-of-type(2n+1).selected > * {
+  box-shadow: inset 0 0 0 9999px rgba(var(--dt-row_background-selected), 0.95);
+}
+table.table.dataTable.table-hover > tbody > tr:hover > * {
+  box-shadow: inset 0 0 0 9999px rgba(var(--dt-row_background-hover), 0.075);
+}
+table.table.dataTable.table-hover > tbody > tr.selected:hover > * {
+  box-shadow: inset 0 0 0 9999px rgba(var(--dt-row_background-selected), 0.975);
+}
+
+div.dt-container div.dt-layout-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin: 0.75em 0;
+}
+div.dt-container div.dt-layout-row div.dt-layout-cell {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+div.dt-container div.dt-layout-row div.dt-layout-cell.dt-layout-start {
+  justify-content: flex-start;
+  margin-right: auto;
+}
+div.dt-container div.dt-layout-row div.dt-layout-cell.dt-layout-end {
+  justify-content: flex-end;
+  margin-left: auto;
+}
+div.dt-container div.dt-layout-row div.dt-layout-cell:empty {
+  display: none;
+}
+
+@media screen and (max-width: 767px) {
+  div.dt-container div.dt-layout-row:not(.dt-layout-table) {
+    display: block;
+  }
+  div.dt-container div.dt-layout-row:not(.dt-layout-table) div.dt-layout-cell {
+    display: block;
+    text-align: center;
+  }
+  div.dt-container div.dt-layout-row:not(.dt-layout-table) div.dt-layout-cell > * {
+    margin: 0.5em 0;
+  }
+  div.dt-container div.dt-layout-row:not(.dt-layout-table) div.dt-layout-cell.dt-layout-start {
+    margin-right: 0;
+  }
+  div.dt-container div.dt-layout-row:not(.dt-layout-table) div.dt-layout-cell.dt-layout-end {
+    margin-left: 0;
+  }
+}
+div.dt-container div.dt-layout-start > *:not(:last-child) {
+  margin-right: 1em;
+}
+div.dt-container div.dt-layout-end > *:not(:first-child) {
+  margin-left: 1em;
+}
+div.dt-container div.dt-layout-full {
+  width: 100%;
+}
+div.dt-container div.dt-layout-full > *:only-child {
+  margin-left: auto;
+  margin-right: auto;
+}
+div.dt-container div.dt-layout-table > div {
+  display: block !important;
+}
+
+@media screen and (max-width: 767px) {
+  div.dt-container div.dt-layout-start > *:not(:last-child) {
+    margin-right: 0;
+  }
+  div.dt-container div.dt-layout-end > *:not(:first-child) {
+    margin-left: 0;
+  }
+}
+div.dt-container {
+  position: relative;
+}
+div.dt-container div.dt-layout-row {
+  width: auto;
+}
+div.dt-container div.dt-layout-row div.dt-layout-cell {
+  padding-left: 15px;
+  padding-right: 15px;
+}
+div.dt-container div.dt-length label {
   font-weight: normal;
   text-align: left;
   white-space: nowrap;
+  margin-bottom: 0;
 }
-div.dataTables_wrapper div.dataTables_length select {
-  width: 75px;
+div.dt-container div.dt-length select {
   display: inline-block;
+  margin-right: 0.5em;
+  width: auto;
 }
-div.dataTables_wrapper div.dataTables_filter {
-  text-align: right;
-}
-div.dataTables_wrapper div.dataTables_filter label {
+div.dt-container div.dt-search label {
   font-weight: normal;
   white-space: nowrap;
   text-align: left;
+  margin-bottom: 0;
 }
-div.dataTables_wrapper div.dataTables_filter input {
+div.dt-container div.dt-search input {
   margin-left: 0.5em;
   display: inline-block;
   width: auto;
 }
-div.dataTables_wrapper div.dataTables_info {
-  padding-top: 8px;
+div.dt-container div.dt-info {
   white-space: nowrap;
 }
-div.dataTables_wrapper div.dataTables_paginate {
+div.dt-container div.dt-paging {
   margin: 0;
-  white-space: nowrap;
-  text-align: right;
 }
-div.dataTables_wrapper div.dataTables_paginate ul.pagination {
-  margin: 2px 0;
-  white-space: nowrap;
+div.dt-container div.dt-paging ul.pagination {
+  margin: 0;
+  flex-wrap: wrap;
 }
-div.dataTables_wrapper div.dataTables_processing {
+div.dt-container div.dt-paging ul.pagination li {
+  display: inline-block;
+}
+div.dt-container div.dt-processing {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -358,74 +619,86 @@ div.dataTables_wrapper div.dataTables_processing {
   text-align: center;
   padding: 1em 0;
 }
+div.dt-container div.dt-scroll-body {
+  border-bottom: 1px solid #ddd;
+}
+div.dt-container div.dt-scroll-body table,
+div.dt-container div.dt-scroll-body tbody > tr:last-child > * {
+  border-bottom: none;
+}
 
-div.dataTables_scrollHead table.dataTable {
+div.dt-scroll-head table.dataTable {
   margin-bottom: 0 !important;
 }
 
-div.dataTables_scrollBody > table {
+div.dt-scroll-body > table {
   border-top: none;
   margin-top: 0 !important;
   margin-bottom: 0 !important;
 }
-div.dataTables_scrollBody > table > thead .sorting:after,
-div.dataTables_scrollBody > table > thead .sorting_asc:after,
-div.dataTables_scrollBody > table > thead .sorting_desc:after {
+div.dt-scroll-body > table > thead .sorting:after,
+div.dt-scroll-body > table > thead .sorting_asc:after,
+div.dt-scroll-body > table > thead .sorting_desc:after {
   display: none;
 }
-div.dataTables_scrollBody > table > tbody > tr:first-child > th,
-div.dataTables_scrollBody > table > tbody > tr:first-child > td {
+div.dt-scroll-body > table > tbody > tr:first-child > th,
+div.dt-scroll-body > table > tbody > tr:first-child > td {
   border-top: none;
 }
 
-div.dataTables_scrollFoot > .dataTables_scrollFootInner {
+div.dt-scroll-foot > .dt-scroll-footInner {
   box-sizing: content-box;
 }
-div.dataTables_scrollFoot > .dataTables_scrollFootInner > table {
+div.dt-scroll-foot > .dt-scroll-footInner > table {
   margin-top: 0 !important;
   border-top: none;
 }
 
 @media screen and (max-width: 767px) {
-  div.dataTables_wrapper div.dataTables_length,
-  div.dataTables_wrapper div.dataTables_filter,
-  div.dataTables_wrapper div.dataTables_info,
-  div.dataTables_wrapper div.dataTables_paginate {
+  div.dt-container div.dt-length,
+  div.dt-container div.dt-search,
+  div.dt-container div.dt-info,
+  div.dt-container div.dt-paging {
     text-align: center;
   }
+  div.dt-container div.row {
+    margin-bottom: 0;
+  }
+  div.dt-container div.row > * {
+    margin-bottom: 0.75rem;
+  }
 }
-table.dataTable.table-condensed > thead > tr > th {
-  padding-right: 20px;
+table.dataTable.table-condensed > thead > tr th.dt-orderable-asc, table.dataTable.table-condensed > thead > tr th.dt-orderable-desc, table.dataTable.table-condensed > thead > tr th.dt-ordering-asc, table.dataTable.table-condensed > thead > tr th.dt-ordering-desc,
+table.dataTable.table-condensed > thead > tr td.dt-orderable-asc,
+table.dataTable.table-condensed > thead > tr td.dt-orderable-desc,
+table.dataTable.table-condensed > thead > tr td.dt-ordering-asc,
+table.dataTable.table-condensed > thead > tr td.dt-ordering-desc {
+  padding-right: 4px;
+}
+table.dataTable.table-condensed > thead > tr th.dt-orderable-asc .dt-column-order, table.dataTable.table-condensed > thead > tr th.dt-orderable-desc .dt-column-order, table.dataTable.table-condensed > thead > tr th.dt-ordering-asc .dt-column-order, table.dataTable.table-condensed > thead > tr th.dt-ordering-desc .dt-column-order,
+table.dataTable.table-condensed > thead > tr td.dt-orderable-asc .dt-column-order,
+table.dataTable.table-condensed > thead > tr td.dt-orderable-desc .dt-column-order,
+table.dataTable.table-condensed > thead > tr td.dt-ordering-asc .dt-column-order,
+table.dataTable.table-condensed > thead > tr td.dt-ordering-desc .dt-column-order {
+  right: 4px;
+}
+table.dataTable.table-condensed > thead > tr th.dt-type-date .dt-column-order, table.dataTable.table-condensed > thead > tr th.dt-type-numeric .dt-column-order,
+table.dataTable.table-condensed > thead > tr td.dt-type-date .dt-column-order,
+table.dataTable.table-condensed > thead > tr td.dt-type-numeric .dt-column-order {
+  left: 4px;
 }
 
-table.table-bordered.dataTable {
-  border-right-width: 0;
-}
-table.table-bordered.dataTable th,
-table.table-bordered.dataTable td {
-  border-left-width: 0;
-}
-table.table-bordered.dataTable th:last-child, table.table-bordered.dataTable th:last-child,
-table.table-bordered.dataTable td:last-child,
-table.table-bordered.dataTable td:last-child {
-  border-right-width: 1px;
-}
-table.table-bordered.dataTable tbody th,
-table.table-bordered.dataTable tbody td {
+div.dt-scroll-head table.table-bordered {
   border-bottom-width: 0;
 }
 
-div.dataTables_scrollHead table.table-bordered {
-  border-bottom-width: 0;
-}
-
-div.table-responsive > div.dataTables_wrapper > div.row {
+div.table-responsive > div.dt-container > div.row {
   margin: 0;
 }
-div.table-responsive > div.dataTables_wrapper > div.row > div[class^=col-]:first-child {
+div.table-responsive > div.dt-container > div.row > div[class^=col-]:first-child {
   padding-left: 0;
 }
-div.table-responsive > div.dataTables_wrapper > div.row > div[class^=col-]:last-child {
+div.table-responsive > div.dt-container > div.row > div[class^=col-]:last-child {
   padding-right: 0;
 }
 
@@ -459,8 +732,9 @@ div.table-responsive > div.dataTables_wrapper > div.row > div[class^=col-]:last-
     transform: rotate(360deg);
   }
 }
-div.dataTables_wrapper {
-  position: relative;
+:root {
+  --dtb-processing_border: 2px solid rgb(40, 40, 40);
+  --dtb-processing_filter: drop-shadow(0px 0px 3px white);
 }
 
 div.dt-buttons {
@@ -469,6 +743,7 @@ div.dt-buttons {
 div.dt-buttons .dt-button {
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 div.dt-button-info {
@@ -479,8 +754,9 @@ div.dt-button-info {
   margin-top: -100px;
   margin-left: -200px;
   background-color: white;
-  border-radius: 0.75em;
-  box-shadow: 3px 4px 10px 1px rgba(0, 0, 0, 0.8);
+  border-radius: 5px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   text-align: center;
   z-index: 2003;
   overflow: hidden;
@@ -512,10 +788,13 @@ button.dtb-hide-drop {
 
 div.dt-button-collection-title {
   text-align: center;
-  padding: 0.3em 0 0.5em;
+  padding: 0.3em 0.5em 0.5em;
   margin-left: 0.5em;
   margin-right: 0.5em;
   font-size: 0.9em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 div.dt-button-collection-title:empty {
@@ -547,7 +826,7 @@ div.dt-button-collection .dt-button-active:after {
   margin-top: -10px;
   right: 1em;
   display: inline-block;
-  content: "✓";
+  content: "\2713";
   color: inherit;
 }
 div.dt-button-collection .dt-button-active.dt-button-split {
@@ -565,7 +844,7 @@ div.dt-button-collection .dt-button-active.dt-button-split > *:first-child:after
   margin-top: -10px;
   right: 1em;
   display: inline-block;
-  content: "✓";
+  content: "\2713";
   color: inherit;
 }
 div.dt-button-collection .dt-button-active-a a {
@@ -575,7 +854,7 @@ div.dt-button-collection .dt-button-active-a a:after {
   position: absolute;
   right: 1em;
   display: inline-block;
-  content: "✓";
+  content: "\2713";
   color: inherit;
 }
 div.dt-button-collection span.dt-button-spacer {
@@ -594,187 +873,21 @@ div.dt-button-collection span.dt-button-spacer.bar {
   padding-left: 0;
 }
 
-html.dark div.dt-button-info {
-  background-color: var(--dt-html-background);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+@media print {
+  table.dataTable tr > * {
+    box-shadow: none !important;
+  }
 }
-
 div.dt-buttons div.btn-group {
   position: initial;
 }
-div.dt-buttons div.dt-button-collection {
-  position: absolute;
-  min-width: 200px;
-  margin-top: 3px;
-  z-index: 2002;
-}
-div.dt-buttons div.dt-button-collection .dropdown-menu {
-  margin-top: 4px;
-  display: block;
-}
-div.dt-buttons div.dt-button-collection .dropdown-menu li {
-  position: relative;
-}
-div.dt-buttons div.dt-button-collection .dropdown-menu div.dt-button-split {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  align-content: flex-start;
-  align-items: stretch;
-}
-div.dt-buttons div.dt-button-collection .dropdown-menu div.dt-button-split > *:first-child {
-  min-width: auto;
-  flex: 1 0 50px;
-  padding: 3px 5px 3px 20px;
-}
-div.dt-buttons div.dt-button-collection .dropdown-menu div.dt-button-split > *:first-child a {
-  color: #333;
-  text-decoration: none;
-}
-div.dt-buttons div.dt-button-collection .dropdown-menu div.dt-button-split > *:first-child:hover {
-  color: #262626;
-  background-color: #f5f5f5;
-}
-div.dt-buttons div.dt-button-collection .dropdown-menu div.dt-button-split button:last-child {
-  min-width: 33px;
-  flex: 0;
-  background: transparent;
-  border: none;
-  line-height: 1rem;
-  color: rgb(33, 37, 41);
-  padding: 0 16px;
-}
-div.dt-buttons div.dt-button-collection .dropdown-menu div.dt-button-split button:last-child:hover {
-  color: #16181b;
-  background-color: #f8f9fa;
-}
-div.dt-buttons div.dt-button-collection.fixed {
-  position: fixed;
-  display: block;
-  top: 50%;
-  left: 50%;
-  margin-left: -75px;
-  border-radius: 5px;
-  background-color: white;
-  padding: 0.5em;
-}
-div.dt-buttons div.dt-button-collection.fixed.two-column {
-  margin-left: -200px;
-}
-div.dt-buttons div.dt-button-collection.fixed.three-column {
-  margin-left: -225px;
-}
-div.dt-buttons div.dt-button-collection.fixed.four-column {
-  margin-left: -300px;
-}
-div.dt-buttons div.dt-button-collection.fixed.columns {
-  margin-left: -409px;
-}
-@media screen and (max-width: 1024px) {
-  div.dt-buttons div.dt-button-collection.fixed.columns {
-    margin-left: -308px;
-  }
-}
-@media screen and (max-width: 640px) {
-  div.dt-buttons div.dt-button-collection.fixed.columns {
-    margin-left: -203px;
-  }
-}
-@media screen and (max-width: 460px) {
-  div.dt-buttons div.dt-button-collection.fixed.columns {
-    margin-left: -100px;
-  }
-}
-div.dt-buttons div.dt-button-collection.fixed > :last-child {
-  max-height: 100vh;
-  overflow: auto;
-}
-div.dt-buttons div.dt-button-collection.two-column > :last-child, div.dt-buttons div.dt-button-collection.three-column > :last-child, div.dt-buttons div.dt-button-collection.four-column > :last-child {
-  display: block !important;
-  -webkit-column-gap: 8px;
-  -moz-column-gap: 8px;
-  -ms-column-gap: 8px;
-  -o-column-gap: 8px;
-  column-gap: 8px;
-}
-div.dt-buttons div.dt-button-collection.two-column > :last-child > *, div.dt-buttons div.dt-button-collection.three-column > :last-child > *, div.dt-buttons div.dt-button-collection.four-column > :last-child > * {
-  -webkit-column-break-inside: avoid;
-  break-inside: avoid;
-}
-div.dt-buttons div.dt-button-collection.two-column {
-  width: 400px;
-}
-div.dt-buttons div.dt-button-collection.two-column > :last-child {
-  padding-bottom: 1px;
-  column-count: 2;
-}
-div.dt-buttons div.dt-button-collection.three-column {
-  width: 450px;
-}
-div.dt-buttons div.dt-button-collection.three-column > :last-child {
-  padding-bottom: 1px;
-  column-count: 3;
-}
-div.dt-buttons div.dt-button-collection.four-column {
-  width: 600px;
-}
-div.dt-buttons div.dt-button-collection.four-column > :last-child {
-  padding-bottom: 1px;
-  column-count: 4;
-}
-div.dt-buttons div.dt-button-collection .dt-button {
-  border-radius: 0;
-}
-div.dt-buttons div.dt-button-collection.columns {
-  width: auto;
-}
-div.dt-buttons div.dt-button-collection.columns > :last-child {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  align-items: center;
-  gap: 6px;
-  width: 818px;
-  padding-bottom: 1px;
-}
-div.dt-buttons div.dt-button-collection.columns > :last-child .dt-button {
-  min-width: 200px;
-  flex: 0 1;
-  margin: 0;
-}
-div.dt-buttons div.dt-button-collection.columns.dtb-b3 > :last-child, div.dt-buttons div.dt-button-collection.columns.dtb-b2 > :last-child, div.dt-buttons div.dt-button-collection.columns.dtb-b1 > :last-child {
-  justify-content: space-between;
-}
-div.dt-buttons div.dt-button-collection.columns.dtb-b3 .dt-button {
-  flex: 1 1 32%;
-}
-div.dt-buttons div.dt-button-collection.columns.dtb-b2 .dt-button {
-  flex: 1 1 48%;
-}
-div.dt-buttons div.dt-button-collection.columns.dtb-b1 .dt-button {
-  flex: 1 1 100%;
-}
-@media screen and (max-width: 1024px) {
-  div.dt-buttons div.dt-button-collection.columns > :last-child {
-    width: 612px;
-  }
-}
-@media screen and (max-width: 640px) {
-  div.dt-buttons div.dt-button-collection.columns > :last-child {
-    width: 406px;
-  }
-  div.dt-buttons div.dt-button-collection.columns.dtb-b3 .dt-button {
-    flex: 0 1 32%;
-  }
-}
-@media screen and (max-width: 460px) {
-  div.dt-buttons div.dt-button-collection.columns > :last-child {
-    width: 200px;
-  }
-}
 div.dt-buttons span.caret {
   margin-left: 0.5em;
+}
+div.dt-buttons span.dt-button-spacer {
+  float: left;
+  font-size: 1rem;
+  padding-top: 4px;
 }
 div.dt-buttons span.dt-button-spacer.empty {
   margin: 2px;
@@ -795,7 +908,7 @@ div.dt-buttons .btn.processing:after {
   box-sizing: border-box;
   display: block;
   content: " ";
-  border: 2px solid rgb(40, 40, 40);
+  border: var(--dtb-processing_border);
   border-radius: 50%;
   border-left-color: transparent;
   border-right-color: transparent;
@@ -804,9 +917,198 @@ div.dt-buttons .btn.processing:after {
   -ms-animation: dtb-spinner 1500ms infinite linear;
   -webkit-animation: dtb-spinner 1500ms infinite linear;
   -moz-animation: dtb-spinner 1500ms infinite linear;
+  filter: var(--dtb-processing_filter);
 }
 div.dt-buttons div.dt-button-split button:last-child span {
   margin-left: 0 !important;
+  overflow: visible;
+}
+
+div.dt-button-collection {
+  position: absolute;
+  min-width: 200px;
+  margin-top: 3px;
+  z-index: 2002;
+  background-color: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
+}
+div.dt-button-collection div.dt-button-collection-title {
+  padding: 0.75em 0 0.25em;
+}
+div.dt-button-collection .dropdown-menu {
+  position: relative;
+  margin-top: 4px;
+  display: block;
+  width: 100%;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+div.dt-button-collection .dropdown-menu li {
+  position: relative;
+}
+div.dt-button-collection .dropdown-menu li span.caret {
+  position: absolute;
+  right: 9px;
+  top: 14px;
+}
+div.dt-button-collection .dropdown-menu div.dt-button-split {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-content: flex-start;
+  align-items: stretch;
+}
+div.dt-button-collection .dropdown-menu div.dt-button-split > *:first-child {
+  min-width: auto;
+  flex: 1 0 50px;
+  padding: 3px 5px 3px 20px;
+}
+div.dt-button-collection .dropdown-menu div.dt-button-split > *:first-child a {
+  color: #333;
+  text-decoration: none;
+}
+div.dt-button-collection .dropdown-menu div.dt-button-split > *:first-child:hover {
+  color: #262626;
+  background-color: #f5f5f5;
+}
+div.dt-button-collection .dropdown-menu div.dt-button-split button:last-child {
+  min-width: 33px;
+  flex: 0;
+  background: transparent;
+  border: none;
+  line-height: 1rem;
+  color: rgb(33, 37, 41);
+  padding: 0 16px;
+  overflow: visible;
+}
+div.dt-button-collection .dropdown-menu div.dt-button-split button:last-child:hover {
+  color: #16181b;
+  background-color: #f8f9fa;
+}
+div.dt-button-collection.fixed {
+  position: fixed;
+  display: block;
+  top: 50%;
+  left: 50%;
+  margin-left: -75px;
+  border-radius: 5px;
+  background-color: white;
+  padding: 0.5em;
+}
+div.dt-button-collection.fixed.two-column {
+  margin-left: -200px;
+}
+div.dt-button-collection.fixed.three-column {
+  margin-left: -225px;
+}
+div.dt-button-collection.fixed.four-column {
+  margin-left: -300px;
+}
+div.dt-button-collection.fixed.columns {
+  margin-left: -409px;
+}
+@media screen and (max-width: 1024px) {
+  div.dt-button-collection.fixed.columns {
+    margin-left: -308px;
+  }
+}
+@media screen and (max-width: 640px) {
+  div.dt-button-collection.fixed.columns {
+    margin-left: -203px;
+  }
+}
+@media screen and (max-width: 460px) {
+  div.dt-button-collection.fixed.columns {
+    margin-left: -100px;
+  }
+}
+div.dt-button-collection.fixed > :last-child {
+  max-height: 100vh;
+  overflow: auto;
+}
+div.dt-button-collection.two-column > :last-child, div.dt-button-collection.three-column > :last-child, div.dt-button-collection.four-column > :last-child {
+  display: block !important;
+  column-gap: 8px;
+}
+div.dt-button-collection.two-column > :last-child > *, div.dt-button-collection.three-column > :last-child > *, div.dt-button-collection.four-column > :last-child > * {
+  -webkit-column-break-inside: avoid;
+  break-inside: avoid;
+}
+div.dt-button-collection.two-column {
+  width: 400px;
+}
+div.dt-button-collection.two-column > :last-child {
+  padding-bottom: 1px;
+  column-count: 2;
+}
+div.dt-button-collection.three-column {
+  width: 450px;
+}
+div.dt-button-collection.three-column > :last-child {
+  padding-bottom: 1px;
+  column-count: 3;
+}
+div.dt-button-collection.four-column {
+  width: 600px;
+}
+div.dt-button-collection.four-column > :last-child {
+  padding-bottom: 1px;
+  column-count: 4;
+}
+div.dt-button-collection .dt-button {
+  border-radius: 0;
+}
+div.dt-button-collection.columns {
+  width: auto;
+}
+div.dt-button-collection.columns > :last-child {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 6px;
+  width: 818px;
+  padding-bottom: 1px;
+}
+div.dt-button-collection.columns > :last-child .dt-button {
+  min-width: 200px;
+  flex: 0 1;
+  margin: 0;
+}
+div.dt-button-collection.columns.dtb-b3 > :last-child, div.dt-button-collection.columns.dtb-b2 > :last-child, div.dt-button-collection.columns.dtb-b1 > :last-child {
+  justify-content: space-between;
+}
+div.dt-button-collection.columns.dtb-b3 .dt-button {
+  flex: 1 1 32%;
+}
+div.dt-button-collection.columns.dtb-b2 .dt-button {
+  flex: 1 1 48%;
+}
+div.dt-button-collection.columns.dtb-b1 .dt-button {
+  flex: 1 1 100%;
+}
+@media screen and (max-width: 1024px) {
+  div.dt-button-collection.columns > :last-child {
+    width: 612px;
+  }
+}
+@media screen and (max-width: 640px) {
+  div.dt-button-collection.columns > :last-child {
+    width: 406px;
+  }
+  div.dt-button-collection.columns.dtb-b3 .dt-button {
+    flex: 0 1 32%;
+  }
+}
+@media screen and (max-width: 460px) {
+  div.dt-button-collection.columns > :last-child {
+    width: 200px;
+  }
 }
 
 div.dt-button-background {
@@ -831,53 +1133,133 @@ div.dt-button-background {
 }
 
 
-table.DTCR_clonedTable.dataTable {
+body.dtcr-dragging {
+  overflow-x: hidden;
+}
+
+table.dtcr-cloned.dataTable {
   position: absolute !important;
   background-color: rgba(255, 255, 255, 0.7);
   z-index: 202;
   border-radius: 4px;
 }
 
-div.DTCR_pointer {
-  width: 1px;
-  background-color: #337ab7;
-  z-index: 201;
+table.dataTable tbody tr td.dtcr-moving {
+  background-color: rgba(127, 127, 127, 0.15);
+}
+table.dataTable tbody tr td.dtcr-moving-first {
+  border-left: 1px solid #337ab7;
+}
+table.dataTable tbody tr td.dtcr-moving-last {
+  border-right: 1px solid #337ab7;
 }
 
-html.dark table.DTCR_clonedTable.dataTable {
+html.dark table.dtcr-cloned.dataTable {
   background-color: rgba(33, 33, 33, 0.9);
 }
-html.dark div.DTCR_pointer {
-  background-color: rgb(110, 168, 254);
+
+
+:root {
+  --dt-datetime_background: white;
+  --dt-datetime_zindex: 2050;
+  --dt-datetime_border: 1px solid #ccc;
+  --dt-datetime_box-shadow: 0 5px 15px -5px rgba(0,0,0,.5);
+  --dt-datetime_padding: 6px 20px;
+  --dt-datetime_width: 275px;
+  --dt-datetime_border-radius: 5px;
+  --dt-datetime-inline_padding: 6px 0;
+  --dt-datetime-inline_background: transparent;
+  --dt-datetime-title_padding: 5px 0px 3px;
+  --dt-datetime-buttons-link_padding: 0 0.5em 0.5em 0.5em;
+  --dt-datetime-buttons-link_font-size: 0.9em;
+  --dt-datetime-table-header_font-size: 0.8em;
+  --dt-datetime-table-header_color: #777;
+  --dt-datetime-table-header_padding: 0 0 4px 0;
+  --dt-datetime-table-body_font-size: 0.9em;
+  --dt-datetime-table-body_color: #444;
+  --dt-datetime-table-body_padding: 0;
+  --dt-datetime-table-selectable_background: #f5f5f5;
+  --dt-datetime-table-selectable_disabled-color: #aaa;
+  --dt-datetime-table-selectable_disabled-background: white;
+  --dt-datetime-table-selectable_disabled-hover-color: #aaa;
+  --dt-datetime-table-selectable_disabled-hover-background: white;
+  --dt-datetime-table_hover-background: #ff8000;
+  --dt-datetime-table_hover-color: white;
+  --dt-datetime-table-now_background: #ddd;
+  --dt-datetime-table-selected_background: #4E6CA3;
+  --dt-datetime-table-selected_color: white;
+  --dt-datetime-label_height: 30px;
+  --dt-datetime-label_border: 1px solid transparent;
+  --dt-datetime-label_padding: 5px 6px;
+  --dt-datetime-label_hover-border: 1px solid #ddd;
+  --dt-datetime-label_hover-background: #f5f5f5;
+  --dt-datetime-icon_border: 1px solid transparent;
+  --dt-datetime-icon-opacity: 0.3;
+  --dt-datetime-icon_hover-border: 1px solid #ccc;
+  --dt-datetime-icon_hover-background: #f0f0f0;
+  --dt-datetime-icon_hover-opacity: 0.6;
+  --dt-datetime-icon-triangle_border-color: black;
+  --dt-datetime-error_color: #b11f1f;
 }
 
+html.dark,
+:root[data-theme=dark],
+:root[data-bs-theme=dark] {
+  --dt-datetime_background: rgb(33, 37, 41);
+  --dt-datetime_border: 1px solid rgb(89, 91, 94);
+  --dt-datetime_box-shadow: 3px 4px 10px 1px rgba(0, 0, 0, 0.8);
+  --dt-datetime-table-header_color: #ccc;
+  --dt-datetime-table-body_color: #eee;
+  --dt-datetime-table-selectable_background: rgb(55, 60, 65);
+  --dt-datetime-table-selectable_disabled-color: #aaa;
+  --dt-datetime-table-selectable_disabled-background: rgb(23, 27, 31);
+  --dt-datetime-table-selectable_disabled-hover-color: #aaa;
+  --dt-datetime-table-selectable_disabled-hover-background: rgb(23, 27, 31);
+  --dt-datetime-table_hover-background: #ff8000;
+  --dt-datetime-table_hover-color: black;
+  --dt-datetime-table-now_background: rgb(75, 80, 85);
+  --dt-datetime-table-selected_background: #6ea8fe;
+  --dt-datetime-table-selected_color: black;
+  --dt-datetime-label_border: 1px solid transparent;
+  --dt-datetime-label_hover-border: 1px solid transparent;
+  --dt-datetime-label_hover-background: rgba(255, 255, 255, 0.1);
+  --dt-datetime-icon_border: 1px solid transparent;
+  --dt-datetime-icon_hover-border: 1px solid transparent;
+  --dt-datetime-icon_hover-background: rgba(255, 255, 255, 0.1);
+  --dt-datetime-icon-triangle_border-color: white;
+  --dt-datetime-error_color: #b11f1f;
+}
 
 div.dt-datetime {
   position: absolute;
-  background-color: white;
-  z-index: 2050;
-  border: 1px solid #ccc;
-  box-shadow: 0 5px 15px -5px rgba(0, 0, 0, 0.5);
-  padding: 6px 20px;
-  width: 275px;
-  border-radius: 5px;
+  background-color: var(--dt-datetime_background);
+  z-index: var(--dt-datetime_zindex);
+  border: var(--dt-datetime_border);
+  box-shadow: var(--dt-datetime_box-shadow);
+  padding: var(--dt-datetime_padding);
+  width: var(--dt-datetime_width);
+  border-radius: var(--dt-datetime_border-radius);
 }
 div.dt-datetime.inline {
   position: relative;
   box-shadow: none;
+  border: none;
+  z-index: inherit;
+  padding: var(--dt-datetime-inline_padding);
+  background-color: var(--dt-datetime-inline_background);
 }
 div.dt-datetime div.dt-datetime-title {
   text-align: center;
-  padding: 5px 0px 3px;
+  padding: var(--dt-datetime-title_padding);
 }
 div.dt-datetime div.dt-datetime-buttons {
   text-align: center;
 }
 div.dt-datetime div.dt-datetime-buttons a {
   display: inline-block;
-  padding: 0 0.5em 0.5em 0.5em;
+  padding: var(--dt-datetime-buttons-link_padding);
   margin: 0;
-  font-size: 0.9em;
+  font-size: var(--dt-datetime-buttons-link_font-size);
 }
 div.dt-datetime div.dt-datetime-buttons a:hover {
   text-decoration: underline;
@@ -891,44 +1273,44 @@ div.dt-datetime table.dt-datetime-table-nospace {
   margin-top: -12px;
 }
 div.dt-datetime table th {
-  font-size: 0.8em;
-  color: #777;
+  font-size: var(--dt-datetime-table-header_font-size);
+  color: var(--dt-datetime-table-header_color);
   font-weight: normal;
   width: 14.285714286%;
-  padding: 0 0 4px 0;
+  padding: var(--dt-datetime-table-header_padding);
   text-align: center;
 }
 div.dt-datetime table td {
-  font-size: 0.9em;
-  color: #444;
-  padding: 0;
+  font-size: var(--dt-datetime-table-body_font-size);
+  color: var(--dt-datetime-table-body_color);
+  padding: var(--dt-datetime-table-body_padding);
 }
 div.dt-datetime table td.selectable {
   text-align: center;
-  background: #f5f5f5;
+  background: var(--dt-datetime-table-selectable_background);
 }
 div.dt-datetime table td.selectable.disabled {
-  color: #aaa;
-  background: white;
+  color: var(--dt-datetime-table-selectable_disabled-color);
+  background: var(--dt-datetime-table-selectable_disabled-background);
 }
 div.dt-datetime table td.selectable.disabled button:hover {
-  color: #aaa;
-  background: white;
+  color: var(--dt-datetime-table-selectable_disabled-hover-color);
+  background: var(--dt-datetime-table-selectable_disabled-hover-background);
 }
 div.dt-datetime table td.selectable.now {
-  background-color: #ddd;
+  background-color: var(--dt-datetime-table-now_background);
 }
 div.dt-datetime table td.selectable.now button {
   font-weight: bold;
 }
 div.dt-datetime table td.selectable.selected button {
-  background: #4E6CA3;
-  color: white;
+  background: var(--dt-datetime-table-selected_background);
+  color: var(--dt-datetime-table-selected_color);
   border-radius: 2px;
 }
 div.dt-datetime table td.selectable button:hover {
-  background: #ff8000;
-  color: white;
+  background: var(--dt-datetime-table_hover-background);
+  color: var(--dt-datetime-table_hover-color);
   border-radius: 2px;
 }
 div.dt-datetime table td.dt-datetime-week {
@@ -960,16 +1342,16 @@ div.dt-datetime div.dt-datetime-calendar table {
 div.dt-datetime div.dt-datetime-label {
   position: relative;
   display: inline-block;
-  height: 30px;
-  padding: 5px 6px;
-  border: 1px solid transparent;
+  height: var(--dt-datetime-label_height);
+  padding: var(--dt-datetime-label_padding);
+  border: var(--dt-datetime-label_border);
   box-sizing: border-box;
   cursor: pointer;
 }
 div.dt-datetime div.dt-datetime-label:hover {
-  border: 1px solid #ddd;
+  border: var(--dt-datetime-label_hover-border);
   border-radius: 2px;
-  background-color: #f5f5f5;
+  background-color: var(--dt-datetime-label_hover-background);
 }
 div.dt-datetime div.dt-datetime-label select {
   position: absolute;
@@ -1015,17 +1397,17 @@ div.dt-datetime div.dt-datetime-iconRight {
   height: 30px;
   background-position: center;
   background-repeat: no-repeat;
-  opacity: 0.3;
+  opacity: var(--dt-datetime-icon-opacity);
   overflow: hidden;
   box-sizing: border-box;
-  border: 1px solid transparent;
+  border: var(--dt-datetime-icon_border);
 }
 div.dt-datetime div.dt-datetime-iconLeft:hover,
 div.dt-datetime div.dt-datetime-iconRight:hover {
-  border: 1px solid #ccc;
+  border: var(--dt-datetime-icon_hover-border);
   border-radius: 2px;
-  background-color: #f0f0f0;
-  opacity: 0.6;
+  background-color: var(--dt-datetime-icon_hover-background);
+  opacity: var(--dt-datetime-icon_hover-opacity);
 }
 div.dt-datetime div.dt-datetime-iconLeft button,
 div.dt-datetime div.dt-datetime-iconRight button {
@@ -1052,7 +1434,7 @@ div.dt-datetime div.dt-datetime-iconLeft:after {
   display: block;
   content: "";
   border-top: 7px solid transparent;
-  border-right: 7px solid black;
+  border-right: 7px solid var(--dt-datetime-icon-triangle_border-color);
   border-bottom: 7px solid transparent;
 }
 div.dt-datetime div.dt-datetime-iconRight {
@@ -1071,7 +1453,7 @@ div.dt-datetime div.dt-datetime-iconRight:after {
   display: block;
   content: "";
   border-top: 7px solid transparent;
-  border-left: 7px solid black;
+  border-left: 7px solid var(--dt-datetime-icon-triangle_border-color);
   border-bottom: 7px solid transparent;
 }
 
@@ -1082,175 +1464,187 @@ div.dt-datetime-error {
   font-size: 11px;
   line-height: 1.25em;
   text-align: center;
-  color: #b11f1f;
+  color: var(--dt-datetime-error_color);
 }
 
-html.dark input.dt-datetime {
+html.dark input.dt-datetime,
+html.dark select,
+:root[data-theme=dark] input.dt-datetime,
+:root[data-theme=dark] select,
+:root[data-bs-theme=dark] input.dt-datetime,
+:root[data-bs-theme=dark] select {
   color-scheme: dark;
 }
-html.dark div.dt-datetime {
-  border: 1px solid #595b5e;
-  background-color: #212529;
-  box-shadow: 3px 4px 10px 1px rgba(0, 0, 0, 0.8);
-}
-html.dark div.dt-datetime table th {
-  color: #ccc;
-}
-html.dark div.dt-datetime table td {
-  color: #eee;
-}
-html.dark div.dt-datetime table td.selectable {
-  background: #373c41;
-}
-html.dark div.dt-datetime table td.selectable.disabled {
-  color: #aaa;
-  background: #171b1f;
-}
-html.dark div.dt-datetime table td.selectable.disabled button:hover {
-  color: #aaa;
-  background: #171b1f;
-}
-html.dark div.dt-datetime table td.selectable.now {
-  background: #4b5055;
-}
-html.dark div.dt-datetime table td.selectable.selected button {
-  background: #6ea8fe;
-  color: black;
-}
-html.dark div.dt-datetime table td.selectable button:hover {
-  background: #ff8000;
-  color: black;
-}
-html.dark div.dt-datetime div.dt-datetime-label:hover {
-  border: 1px solid transparent;
-  background-color: rgba(255, 255, 255, 0.1);
-}
-html.dark div.dt-datetime div.dt-datetime-iconLeft:hover,
-html.dark div.dt-datetime div.dt-datetime-iconRight:hover,
-html.dark div.dt-datetime div.dt-datetime-iconUp:hover,
-html.dark div.dt-datetime div.dt-datetime-iconDown:hover {
-  border: 1px solid transparent;
-  background-color: rgba(255, 255, 255, 0.1);
-}
-html.dark div.dt-datetime div.dt-datetime-iconLeft:after {
-  border-right-color: white;
-}
-html.dark div.dt-datetime div.dt-datetime-iconRight:after {
-  border-left-color: white;
-}
-html.dark div.dt-datetime select {
-  color-scheme: dark;
-}
-html.dark div.dt-datetime-error {
-  color: #b11f1f;
+html.dark.inline,
+:root[data-theme=dark].inline,
+:root[data-bs-theme=dark].inline {
+  box-shadow: none;
+  border: none;
 }
 
-table.dataTable thead tr > .dtfc-fixed-left,
-table.dataTable thead tr > .dtfc-fixed-right,
-table.dataTable tfoot tr > .dtfc-fixed-left,
-table.dataTable tfoot tr > .dtfc-fixed-right {
+
+:root {
+  --dtfc_background: white;
+  --dtfc-thead-cell_background: var(--dtfc_background);
+  --dtfc-tbody-cell_background: var(--dtfc_background);
+}
+
+:root.dark {
+  --dtfc_background: rgb(33, 37, 41);
+}
+
+table.dataTable thead tr > .dtfc-fixed-start,
+table.dataTable thead tr > .dtfc-fixed-end,
+table.dataTable tfoot tr > .dtfc-fixed-start,
+table.dataTable tfoot tr > .dtfc-fixed-end {
   top: 0;
   bottom: 0;
   z-index: 3;
-  background-color: white;
+  background-color: var(--dtfc-thead-cell_background);
 }
-table.dataTable tbody tr > .dtfc-fixed-left,
-table.dataTable tbody tr > .dtfc-fixed-right {
+table.dataTable tbody tr > .dtfc-fixed-start,
+table.dataTable tbody tr > .dtfc-fixed-end {
   z-index: 1;
-  background-color: white;
+  background-color: var(--dtfc-tbody-cell_background);
+}
+table.dataTable tr > .dtfc-fixed-left::after,
+table.dataTable tr > .dtfc-fixed-right::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  transition: box-shadow 0.3s;
+  content: "";
+  pointer-events: none;
+}
+table.dataTable tr > .dtfc-fixed-left::after {
+  right: 0;
+  transform: translateX(100%);
+}
+table.dataTable tr > .dtfc-fixed-right::after {
+  left: 0;
+  transform: translateX(-80%);
+}
+table.dataTable.dtfc-scrolling-left tr > .dtfc-fixed-left::after {
+  box-shadow: inset 10px 0 8px -8px rgba(0, 0, 0, 0.2);
+}
+table.dataTable.dtfc-scrolling-right tr > .dtfc-fixed-right::after {
+  box-shadow: inset -10px 0 8px -8px rgba(0, 0, 0, 0.2);
+}
+table.dataTable.dtfc-scrolling-right tr > .dtfc-fixed-right + .dtfc-fixed-right::after {
+  box-shadow: none;
 }
 
-div.dtfc-left-top-blocker,
-div.dtfc-right-top-blocker {
-  background-color: white;
+div.dt-scroll,
+div.dtfh-floatingparent {
+  position: relative;
+}
+div.dt-scroll div.dtfc-top-blocker,
+div.dt-scroll div.dtfc-bottom-blocker,
+div.dtfh-floatingparent div.dtfc-top-blocker,
+div.dtfh-floatingparent div.dtfc-bottom-blocker {
+  position: absolute;
+  background-color: var(--dtfc-thead-cell_background);
 }
 
-html.dark table.dataTable thead tr > .dtfc-fixed-left,
-html.dark table.dataTable thead tr > .dtfc-fixed-right,
-html.dark table.dataTable tfoot tr > .dtfc-fixed-left,
-html.dark table.dataTable tfoot tr > .dtfc-fixed-right {
-  background-color: var(--dt-html-background);
+html.dark table.dataTable.dtfc-scrolling-left tbody > tr > .dtfc-fixed-left::after {
+  box-shadow: inset 10px 0 8px -8px rgba(0, 0, 0, 0.3);
 }
-html.dark table.dataTable tbody tr > .dtfc-fixed-left,
-html.dark table.dataTable tbody tr > .dtfc-fixed-right {
-  background-color: var(--dt-html-background);
+html.dark table.dataTable.dtfc-scrolling-right tbody > tr > .dtfc-fixed-right::after {
+  box-shadow: inset -10px 0 8px -8px rgba(0, 0, 0, 0.3);
 }
-html.dark div.dtfc-left-top-blocker,
-html.dark div.dtfc-right-top-blocker {
-  background-color: var(--dt-html-background);
+html.dark table.dataTable.dtfc-scrolling-right tbody > tr > .dtfc-fixed-right + .dtfc-fixed-right::after {
+  box-shadow: none;
 }
 
-div.dtfc-right-top-blocker,
-div.dtfc-left-top-blocker {
-  margin-top: 6px;
+div.dtfc-top-blocker,
+div.dtfc-top-blocker {
   border-bottom: 0px solid #ddd !important;
 }
 
-table.dataTable.table-bordered.dtfc-has-left {
-  border-left: none;
+table.dataTable {
+  border-collapse: separate;
 }
-
-div.dataTables_scroll.dtfc-has-left table.table-bordered {
-  border-left: none;
+table.dataTable.table-bordered {
+  border-left-width: 0;
+  border-right-width: 0;
 }
-
-div.dataTables_scrollBody {
-  border-left: 1px solid #ddd !important;
+table.dataTable.table-bordered th,
+table.dataTable.table-bordered td {
+  border-right-width: 0;
+  border-top-width: 0;
 }
-
-div.dataTables_scrollFootInner table.table-bordered tr th:first-child,
-div.dataTables_scrollHeadInner table.table-bordered tr th:first-child {
-  border-left: 1px solid #ddd !important;
+table.dataTable.table-bordered th:last-child,
+table.dataTable.table-bordered td:last-child {
+  border-right: 1px solid #dee2e6;
+}
+table.dataTable.table-bordered tr:last-child th,
+table.dataTable.table-bordered tr:last-child td {
+  border-bottom-width: 0;
 }
 
 
 table.dataTable.fixedHeader-floating,
 table.dataTable.fixedHeader-locked {
+  position: relative !important;
   background-color: white;
   margin-top: 0 !important;
   margin-bottom: 0 !important;
 }
 
-table.dataTable.fixedHeader-locked {
-  position: absolute !important;
-}
-
 @media print {
-  table.fixedHeader-floating {
+  table.fixedHeader-floating,
+  table.fixedHeader-locked {
     display: none;
   }
 }
 
 
+:root {
+  --dtkt-focus_outline-width: 2px;
+  --dtkt-focus_outline-color: #3366ff;
+  --dtkt-focus_outline-color-selected: #0033cc;
+  --dtkt-focus_background: transparent;
+  --dtkt-focus-alt_outline-color: #ff8b33;
+  --dtkt-focus-alt_background: transparent;
+}
+
 table.dataTable tbody th.focus,
 table.dataTable tbody td.focus {
-  outline: 2px solid #337ab7;
-  outline-offset: -2px;
+  outline-width: var(--dtkt-focus_outline-width);
+  outline-style: solid;
+  outline-color: var(--dtkt-focus_outline-color);
+  outline-offset: calc(var(--dtkt-focus_outline-width) * -1);
+  background-image: linear-gradient(var(--dtkt-focus_background, transparent), var(--dtkt-focus_background, transparent));
 }
 table.dataTable tbody tr.selected th.focus,
 table.dataTable tbody tr.selected td.focus {
-  outline-color: #1d4567;
+  outline-color: var(--dtkt-focus_outline-color-selected);
 }
 
 div.dtk-focus-alt table.dataTable tbody th.focus,
 div.dtk-focus-alt table.dataTable tbody td.focus {
-  outline: 2px solid #ff8b33;
-  outline-offset: -2px;
+  outline-color: var(--dtkt-focus-alt_outline-color);
+  background-image: linear-gradient(var(--dtkt-focus-alt_background, transparent), var(--dtkt-focus-alt_background, transparent));
 }
 
-html.dark table.dataTable tbody th.focus,
-html.dark table.dataTable tbody td.focus {
-  outline-color: rgb(13, 110, 253);
-}
-html.dark table.dataTable tbody tr.selected th.focus,
-html.dark table.dataTable tbody tr.selected td.focus {
-  outline-color: #0143a3;
-}
-html.dark div.dtk-focus-alt table.dataTable tbody th.focus,
-html.dark div.dtk-focus-alt table.dataTable tbody td.focus {
-  outline-color: #ff8b33;
+:root {
+  --dtkt-focus_outline-color: #337ab7;
+  --dtkt-focus_outline-color-selected: rgb(28, 68, 103);
 }
 
+
+:root {
+  --dtr-control-triangle_size: 5px;
+  --dtr-control-triangle_color: rgba(0, 0, 0, 0.5);
+  --dtr-details-list_padding: 0 0 0 1em;
+  --dtr-details-list_gap: 0.333em;
+  --dtr-modal_background: #f5f5f7;
+  --dtr-modal_border: 1px solid black;
+  --dtr-modal_border-radius: 0.5em;
+  --dtr-modal_box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+  --dtr-modal-background_background: rgba(0, 0, 0, 0.6);
+}
 
 table.dataTable.dtr-inline.collapsed > tbody > tr > td.child,
 table.dataTable.dtr-inline.collapsed > tbody > tr > th.child,
@@ -1270,16 +1664,26 @@ table.dataTable.dtr-inline.collapsed > tbody > tr > td.dtr-control:before,
 table.dataTable.dtr-inline.collapsed > tbody > tr > th.dtr-control:before {
   margin-right: 0.5em;
   display: inline-block;
-  color: rgba(0, 0, 0, 0.5);
-  content: "►";
+  box-sizing: border-box;
+  content: "";
+  border-top: var(--dtr-control-triangle_size) solid transparent;
+  border-left: calc(var(--dtr-control-triangle_size) * 2) solid var(--dtr-control-triangle_color);
+  border-bottom: var(--dtr-control-triangle_size) solid transparent;
+  border-right: 0px solid transparent;
 }
 table.dataTable.dtr-inline.collapsed > tbody > tr > td.dtr-control.arrow-right::before,
 table.dataTable.dtr-inline.collapsed > tbody > tr > th.dtr-control.arrow-right::before {
-  content: "◄";
+  border-top: var(--dtr-control-triangle_size) solid transparent;
+  border-left: 0px solid transparent;
+  border-bottom: var(--dtr-control-triangle_size) solid transparent;
+  border-right: 10px solid var(--dtr-control-triangle_color);
 }
-table.dataTable.dtr-inline.collapsed > tbody > tr.parent > td.dtr-control:before,
-table.dataTable.dtr-inline.collapsed > tbody > tr.parent > th.dtr-control:before {
-  content: "▼";
+table.dataTable.dtr-inline.collapsed > tbody > tr.dtr-expanded > td.dtr-control:before,
+table.dataTable.dtr-inline.collapsed > tbody > tr.dtr-expanded > th.dtr-control:before {
+  border-top: calc(var(--dtr-control-triangle_size) * 2) solid var(--dtr-control-triangle_color);
+  border-left: var(--dtr-control-triangle_size) solid transparent;
+  border-bottom: 0px solid transparent;
+  border-right: var(--dtr-control-triangle_size) solid transparent;
 }
 table.dataTable.dtr-inline.collapsed.compact > tbody > tr > td.dtr-control,
 table.dataTable.dtr-inline.collapsed.compact > tbody > tr > th.dtr-control {
@@ -1296,36 +1700,44 @@ table.dataTable.dtr-column > tbody > tr > th.dtr-control:before,
 table.dataTable.dtr-column > tbody > tr > td.control:before,
 table.dataTable.dtr-column > tbody > tr > th.control:before {
   display: inline-block;
-  color: rgba(0, 0, 0, 0.5);
-  content: "►";
+  box-sizing: border-box;
+  content: "";
+  border-top: var(--dtr-control-triangle_size) solid transparent;
+  border-left: calc(var(--dtr-control-triangle_size) * 2) solid var(--dtr-control-triangle_color);
+  border-bottom: var(--dtr-control-triangle_size) solid transparent;
+  border-right: 0px solid transparent;
 }
 table.dataTable.dtr-column > tbody > tr > td.dtr-control.arrow-right::before,
 table.dataTable.dtr-column > tbody > tr > th.dtr-control.arrow-right::before,
 table.dataTable.dtr-column > tbody > tr > td.control.arrow-right::before,
 table.dataTable.dtr-column > tbody > tr > th.control.arrow-right::before {
-  content: "◄";
+  border-top: var(--dtr-control-triangle_size) solid transparent;
+  border-left: 0px solid transparent;
+  border-bottom: var(--dtr-control-triangle_size) solid transparent;
+  border-right: calc(var(--dtr-control-triangle_size) * 2) solid var(--dtr-control-triangle_color);
 }
-table.dataTable.dtr-column > tbody > tr.parent td.dtr-control:before,
-table.dataTable.dtr-column > tbody > tr.parent th.dtr-control:before,
-table.dataTable.dtr-column > tbody > tr.parent td.control:before,
-table.dataTable.dtr-column > tbody > tr.parent th.control:before {
-  content: "▼";
-}
-table.dataTable > tbody > tr.child {
-  padding: 0.5em 1em;
+table.dataTable.dtr-column > tbody > tr.dtr-expanded td.dtr-control:before,
+table.dataTable.dtr-column > tbody > tr.dtr-expanded th.dtr-control:before,
+table.dataTable.dtr-column > tbody > tr.dtr-expanded td.control:before,
+table.dataTable.dtr-column > tbody > tr.dtr-expanded th.control:before {
+  border-top: calc(var(--dtr-control-triangle_size) * 2) solid var(--dtr-control-triangle_color);
+  border-left: var(--dtr-control-triangle_size) solid transparent;
+  border-bottom: 0px solid transparent;
+  border-right: var(--dtr-control-triangle_size) solid transparent;
 }
 table.dataTable > tbody > tr.child:hover {
   background: transparent !important;
 }
 table.dataTable > tbody > tr.child ul.dtr-details {
-  display: inline-block;
+  display: inline-grid;
+  grid-template-columns: minmax(125px, 1fr) auto;
+  gap: var(--dtr-details-list_gap);
   list-style-type: none;
   margin: 0;
-  padding: 0;
+  padding: var(--dtr-details-list_padding);
 }
 table.dataTable > tbody > tr.child ul.dtr-details > li {
-  border-bottom: 1px solid #efefef;
-  padding: 0.5em 0;
+  display: contents;
 }
 table.dataTable > tbody > tr.child ul.dtr-details > li:first-child {
   padding-top: 0;
@@ -1336,7 +1748,7 @@ table.dataTable > tbody > tr.child ul.dtr-details > li:last-child {
 }
 table.dataTable > tbody > tr.child span.dtr-title {
   display: inline-block;
-  min-width: 75px;
+  min-width: 125px;
   font-weight: bold;
 }
 
@@ -1363,10 +1775,10 @@ div.dtr-modal div.dtr-modal-display {
   margin: auto;
   z-index: 102;
   overflow: auto;
-  background-color: #f5f5f7;
-  border: 1px solid black;
-  border-radius: 0.5em;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+  background: var(--dtr-modal_background);
+  border: var(--dtr-modal_border);
+  border-radius: var(--dtr-modal_border-radius);
+  box-shadow: var(--dtr-modal_box-shadow);
 }
 div.dtr-modal div.dtr-modal-content {
   position: relative;
@@ -1393,7 +1805,7 @@ div.dtr-modal div.dtr-modal-background {
   right: 0;
   bottom: 0;
   z-index: 101;
-  background: rgba(0, 0, 0, 0.6);
+  background: var(--dtr-modal-background_background);
 }
 
 @media screen and (max-width: 767px) {
@@ -1401,21 +1813,49 @@ div.dtr-modal div.dtr-modal-background {
     width: 95%;
   }
 }
-html.dark table.dataTable > tbody > tr > td.dtr-control:before {
-  color: rgba(255, 255, 255, 0.5) !important;
+@media screen and (max-width: 567px) {
+  table.dataTable > tbody > tr.child ul.dtr-details {
+    display: block;
+    padding: 0;
+  }
+  table.dataTable > tbody > tr.child ul.dtr-details > li {
+    display: block;
+    padding-bottom: var(--dtr-details-list_gap);
+  }
+  table.dataTable > tbody > tr.child ul.dtr-details > li:last-child {
+    padding-bottom: 0;
+  }
+  table.dataTable > tbody > tr.child ul.dtr-details > li span.dtr-title {
+    display: block;
+  }
+  table.dataTable > tbody > tr.child ul.dtr-details > li span.dtr-data {
+    display: block;
+  }
 }
-html.dark table.dataTable > tbody > tr.child ul.dtr-details > li {
-  border-bottom-color: rgb(64, 67, 70);
-}
-html.dark div.dtr-modal div.dtr-modal-display {
-  background-color: rgb(33, 37, 41);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-}
-
 div.dtr-bs-modal table.table tr:first-child td {
   border-top: none;
 }
 
+
+:root {
+  --dts-label_offset: 20px;
+  --dts-label_background: rgba(0, 0, 0, 0.8);
+  --dts-label_color: white;
+  --dts-label_box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5);
+  --dts-label_text-align: right;
+  --dts-label_border-radius: 3px;
+  --dts-label_padding: 0.4em;
+  --dts-label_z-index: 2;
+  --dts-scroll_background: repeating-linear-gradient(
+  	45deg,
+  	rgba(0, 0, 0, 0.01),
+  	rgba(0, 0, 0, 0.01) 10px,
+  	rgba(0, 0, 0, 0) 10px,
+  	rgba(0, 0, 0, 0) 20px
+  );
+  --dts-table_background: white;
+  --dts-table_z-index: 2;
+}
 
 div.dts {
   display: block !important;
@@ -1424,261 +1864,110 @@ div.dts tbody th,
 div.dts tbody td {
   white-space: nowrap;
 }
-div.dts div.dts_loading {
-  z-index: 1;
-}
 div.dts div.dts_label {
   position: absolute;
-  right: 20px;
-  background: rgba(0, 0, 0, 0.8);
-  color: white;
-  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5);
-  text-align: right;
-  border-radius: 3px;
-  padding: 0.4em;
-  z-index: 2;
+  right: var(--dts-label_offset);
+  background: var(--dts-label_background);
+  color: var(--dts-label_color);
+  box-shadow: var(--dts-label_box-shadow);
+  text-align: var(--dts-label_text-align);
+  border-radius: var(--dts-label_border-radius);
+  padding: var(--dts-label_padding);
+  z-index: var(--dts-label_z-index);
   display: none;
 }
-div.dts div.dataTables_scrollBody {
-  background: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.025), rgba(0, 0, 0, 0.025) 10px, rgba(0, 0, 0, 0) 10px, rgba(0, 0, 0, 0) 20px);
+div.dts div.dt-scroll-body {
+  background: var(--dts-scroll_background);
 }
-div.dts div.dataTables_scrollBody table {
-  background-color: white;
-  z-index: 2;
+div.dts div.dt-scroll-body table {
+  background-color: var(--dts-table_background);
+  z-index: var(--dts-table_z-index);
 }
 div.dts div.dt-length,
-div.dts div.dt-paging,
-div.dts div.dataTables_paginate,
-div.dts div.dataTables_length {
+div.dts div.dt-paging {
   display: none;
 }
 
-html.dark div.dts div.dts_label {
-  background: rgba(255, 255, 255, 0.8);
-  color: black;
-}
-html.dark div.dts div.dataTables_scrollBody {
-  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0.025) 10px, rgba(255, 255, 255, 0) 10px, rgba(255, 255, 255, 0) 20px);
-}
-html.dark div.dts div.dataTables_scrollBody table {
-  background-color: var(--dt-html-background);
-  z-index: 2;
-}
 
-div.DTS tbody tr {
-  background-color: white;
+:root {
+  --dtsl-tick_margin-top: -8px;
+  --dtsl-tick_line-height: 6px;
+  --dtsl-tick_border: 1px solid;
+  --dtsl-tick_border-checked: 1px solid;
+  --dtsl-tick_content-checked: '\2713';
 }
-
-
-div.dt-button-collection {
-  overflow: visible !important;
-  z-index: 2002 !important;
-}
-div.dt-button-collection div.dtsb-searchBuilder {
-  padding-left: 1em !important;
-  padding-right: 1em !important;
-}
-
-div.dt-button-collection.dtb-collection-closeable div.dtsb-titleRow {
-  padding-right: 40px;
-}
-
-.dtsb-greyscale {
-  border: 1px solid #cecece !important;
-}
-
-div.dtsb-logicContainer .dtsb-greyscale {
-  border: none !important;
-}
-
-div.dtsb-searchBuilder {
-  justify-content: space-evenly;
-  cursor: default;
-  margin-bottom: 1em;
-  text-align: left;
-}
-div.dtsb-searchBuilder button.dtsb-button,
-div.dtsb-searchBuilder select {
-  font-size: 1em;
-}
-div.dtsb-searchBuilder div.dtsb-titleRow {
-  justify-content: space-evenly;
-  margin-bottom: 0.5em;
-}
-div.dtsb-searchBuilder div.dtsb-titleRow div.dtsb-title {
-  display: inline-block;
-  padding-top: 14px;
-}
-div.dtsb-searchBuilder div.dtsb-titleRow div.dtsb-title:empty {
-  display: inline;
-}
-div.dtsb-searchBuilder div.dtsb-titleRow button.dtsb-clearAll {
-  float: right;
-  margin-bottom: 0.8em;
-}
-div.dtsb-searchBuilder div.dtsb-vertical .dtsb-value, div.dtsb-searchBuilder div.dtsb-vertical .dtsb-data, div.dtsb-searchBuilder div.dtsb-vertical .dtsb-condition {
-  display: block;
-}
-div.dtsb-searchBuilder div.dtsb-group {
-  position: relative;
-  clear: both;
-  margin-bottom: 0.8em;
-}
-div.dtsb-searchBuilder div.dtsb-group button.dtsb-search {
-  float: right;
-}
-div.dtsb-searchBuilder div.dtsb-group button.dtsb-clearGroup {
-  margin: 2px;
-  text-align: center;
-  padding: 0;
-}
-div.dtsb-searchBuilder div.dtsb-group div.dtsb-logicContainer {
-  -webkit-transform: rotate(90deg);
-  -moz-transform: rotate(90deg);
-  -o-transform: rotate(90deg);
-  -ms-transform: rotate(90deg);
-  transform: rotate(90deg);
-  position: absolute;
-  margin-top: 0.8em;
-  margin-right: 0.8em;
-}
-div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria {
-  margin-bottom: 0.8em;
-  display: flex;
-  justify-content: start;
-  flex-flow: row wrap;
-}
-div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria select.dtsb-dropDown,
-div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria input.dtsb-input {
-  padding: 0.4em;
-  margin-right: 0.8em;
-  min-width: 5em;
-  max-width: 20em;
-  color: inherit;
-}
-div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria select.dtsb-dropDown option.dtsb-notItalic,
-div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria input.dtsb-input option.dtsb-notItalic {
-  font-style: normal;
-}
-div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria select.dtsb-italic {
-  font-style: italic;
-}
-div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria div.dtsb-inputCont {
-  flex: 1;
-  white-space: nowrap;
-}
-div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria div.dtsb-inputCont span.dtsp-joiner {
-  margin-right: 0.8em;
-}
-div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria div.dtsb-inputCont input.dtsb-value {
-  width: 33%;
-}
-div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria div.dtsb-inputCont select,
-div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria div.dtsb-inputCont input {
-  height: 100%;
-  box-sizing: border-box;
-}
-div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria div.dtsb-buttonContainer {
-  margin-left: auto;
-  display: inline-block;
-}
-div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria div.dtsb-buttonContainer button.dtsb-delete, div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria div.dtsb-buttonContainer button.dtsb-right, div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria div.dtsb-buttonContainer button.dtsb-left {
-  margin-right: 0.8em;
-}
-div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria div.dtsb-buttonContainer button.dtsb-delete:last-child, div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria div.dtsb-buttonContainer button.dtsb-right:last-child, div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria div.dtsb-buttonContainer button.dtsb-left:last-child {
-  margin-right: 0;
-}
-@media screen and (max-width: 550px) {
-  div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria {
-    display: flex;
-    flex-flow: none;
-    flex-direction: column;
-    justify-content: start;
-    padding-right: calc(35px + 0.8em);
-    margin-bottom: 0px;
-  }
-  div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria:not(:first-child), div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria:not(:nth-child(2)), div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria:not(:last-child) {
-    padding-top: 0.8em;
-  }
-  div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria:first-child, div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria:nth-child(2), div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria:last-child {
-    padding-top: 0em;
-  }
-  div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria select.dtsb-dropDown,
-  div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria input.dtsb-input {
-    max-width: none;
-    width: 100%;
-    margin-bottom: 0.8em;
-    margin-right: 0.8em;
-  }
-  div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria div.dtsb-inputCont {
-    margin-right: 0.8em;
-  }
-  div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria div.dtsb-buttonContainer {
-    position: absolute;
-    width: 35px;
-    display: flex;
-    flex-wrap: wrap-reverse;
-    right: 0;
-  }
-  div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria div.dtsb-buttonContainer button {
-    margin-right: 0px !important;
-  }
-}
-
-div.dtsb-searchBuilder div.dtsb-titleRow {
-  height: 40px;
-}
-div.dtsb-searchBuilder div.dtsb-titleRow div.dtsb-title {
-  padding-top: 10px;
-}
-div.dtsb-searchBuilder div.dtsb-group div.dtsb-logicContainer {
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  align-content: flex-start;
-  align-items: flex-start;
-  margin-top: 0.8em;
-}
-div.dtsb-searchBuilder div.dtsb-group div.dtsb-logicContainer button.dtsb-logic {
-  border: none;
-  border-radius: 0px;
-  flex-grow: 1;
-  flex-shrink: 0;
-  flex-basis: 3em;
-  margin: 0px;
-  padding: 6px 9px;
-}
-div.dtsb-searchBuilder div.dtsb-group div.dtsb-logicContainer button.dtsb-clearGroup {
-  border: none;
-  border-radius: 0px;
-  min-width: 2em;
-  margin: 0px;
-}
-div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria select.dtsb-condition {
-  border-color: #4cae4c;
-}
-div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria select.dtsb-data {
-  border-color: #d43f3a;
-}
-div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria select.dtsb-value, div.dtsb-searchBuilder div.dtsb-group div.dtsb-criteria input.dtsb-value {
-  border-color: #2e6da4;
-}
-
 
 table.dataTable > tbody > tr > .selected {
-  background-color: rgba(13, 110, 253, 0.9);
-  color: white;
+  background-color: rgb(var(--dt_background-selected));
+  color: rgb(var(--dt_color-selected));
+}
+table.dataTable > tbody > tr > .selected a {
+  color: rgb(var(--dt_link_color-selected));
+}
+
+div.dt-container span.select-info,
+div.dt-container span.select-item {
+  margin-left: 0.5em;
+}
+
+@media screen and (max-width: 640px) {
+  div.dt-container span.select-info,
+  div.dt-container span.select-item {
+    margin-left: 0;
+    display: block;
+  }
+}
+table.dataTable > tbody > tr > .dt-select {
+  text-align: center;
+  vertical-align: middle;
+}
+table.dataTable > thead > tr > .dt-select {
+  text-align: center;
+  vertical-align: middle;
+}
+table.dataTable > thead > tr > .dt-select input.dt-select-checkbox {
+  margin-left: auto;
+  margin-right: auto;
+}
+table.dataTable input.dt-select-checkbox {
+  appearance: none;
+  position: relative;
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: var(--dtsl-tick_border);
+  border-radius: 3px;
+  vertical-align: middle;
+  margin-top: 1px;
+  color: inherit;
+  font-size: 20px;
+  line-height: 1em;
+}
+table.dataTable input.dt-select-checkbox:checked:after {
+  display: block;
+  content: var(--dtsl-tick_content-checked);
+  margin-top: var(--dtsl-tick_margin-top);
+}
+table.dataTable input.dt-select-checkbox:indeterminate:after {
+  display: block;
+  position: absolute;
+  content: " ";
+  top: 3px;
+  left: 3px;
+  height: 4px;
+  width: 4px;
+  background-color: black;
+  border-radius: 2px;
+}
+table.dataTable > tbody > tr.selected input.dt-select-checkbox:checked {
+  border: var(--dtsl-tick_border-checked);
 }
 table.dataTable > tbody > tr > td.select-checkbox,
 table.dataTable > tbody > tr > th.select-checkbox {
   position: relative;
 }
-table.dataTable > tbody > tr > td.select-checkbox:before, table.dataTable > tbody > tr > td.select-checkbox:after,
-table.dataTable > tbody > tr > th.select-checkbox:before,
-table.dataTable > tbody > tr > th.select-checkbox:after {
+table.dataTable > tbody > tr > td.select-checkbox:before,
+table.dataTable > tbody > tr > th.select-checkbox:before {
   display: block;
   position: absolute;
   top: 50%;
@@ -1686,25 +1975,18 @@ table.dataTable > tbody > tr > th.select-checkbox:after {
   width: 12px;
   height: 12px;
   box-sizing: border-box;
-}
-table.dataTable > tbody > tr > td.select-checkbox:before,
-table.dataTable > tbody > tr > th.select-checkbox:before {
   content: " ";
   margin-top: -6px;
   margin-left: -6px;
-  border: 1px solid black;
+  border: var(--dtsl-tick_border);
   border-radius: 3px;
 }
 table.dataTable > tbody > tr.selected > td.select-checkbox:before,
 table.dataTable > tbody > tr.selected > th.select-checkbox:before {
-  border: 1px solid white;
-}
-table.dataTable > tbody > tr.selected > td.select-checkbox:after,
-table.dataTable > tbody > tr.selected > th.select-checkbox:after {
+  border: var(--dtsl-tick_border-checked);
   content: "✓";
   font-size: 20px;
-  margin-top: -17px;
-  margin-left: -6px;
+  line-height: var(--dtsl-tick_line-height);
   text-align: center;
 }
 table.dataTable.compact > tbody > tr > td.select-checkbox:before,
@@ -1716,292 +1998,14 @@ table.dataTable.compact > tbody > tr.selected > th.select-checkbox:after {
   margin-top: -16px;
 }
 
-div.dataTables_wrapper span.select-info,
-div.dataTables_wrapper span.select-item {
-  margin-left: 0.5em;
-}
-
-html.dark table.dataTable > tbody > tr > td.select-checkbox:before,
-html.dark table.dataTable > tbody > tr > th.select-checkbox:before,
-html[data-bs-theme=dark] table.dataTable > tbody > tr > td.select-checkbox:before,
-html[data-bs-theme=dark] table.dataTable > tbody > tr > th.select-checkbox:before {
-  border: 1px solid rgba(255, 255, 255, 0.6);
-}
-
-@media screen and (max-width: 640px) {
-  div.dataTables_wrapper span.select-info,
-  div.dataTables_wrapper span.select-item {
-    margin-left: 0;
-    display: block;
-  }
-}
-
-
-div.dtsr-confirmation,
-div.dtsr-creation {
-  position: fixed;
-  top: 20%;
-  left: 50%;
-  width: 500px;
-  margin-left: -250px;
+html.dark table.dataTable input.dt-select-checkbox:indeterminate:after,
+html[data-bs-theme=dark] table.dataTable input.dt-select-checkbox:indeterminate:after {
   background-color: white;
-  border-radius: 0.75em;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
-  z-index: 2003;
-  box-sizing: border-box;
-  padding: 2em;
-}
-div.dtsr-confirmation button,
-div.dtsr-creation button {
-  display: inline-block;
-  margin: 1em;
-  padding: 0.5em 1em;
-  border-radius: 0.5em;
-  border: 1px solid rgba(0, 0, 0, 0.175);
-  background-color: #f6f6f6;
-  text-align: left;
-  cursor: pointer;
-}
-div.dtsr-confirmation button:hover,
-div.dtsr-creation button:hover {
-  background-color: #ebebeb;
-}
-div.dtsr-confirmation div.dtsr-creation-text,
-div.dtsr-confirmation div.dtsr-confirmation-title-row,
-div.dtsr-creation div.dtsr-creation-text,
-div.dtsr-creation div.dtsr-confirmation-title-row {
-  text-align: left;
-}
-div.dtsr-confirmation div.dtsr-creation-text h2,
-div.dtsr-confirmation div.dtsr-confirmation-title-row h2,
-div.dtsr-creation div.dtsr-creation-text h2,
-div.dtsr-creation div.dtsr-confirmation-title-row h2 {
-  border-bottom: 0px;
-  margin-top: 0px;
-  padding-top: 0px;
-  margin-bottom: 1rem;
-}
-div.dtsr-confirmation div.dtsr-confirmation-text,
-div.dtsr-creation div.dtsr-confirmation-text {
-  text-align: center;
-}
-div.dtsr-confirmation div.dtsr-modal-foot,
-div.dtsr-confirmation div.dtsr-confirmation-buttons,
-div.dtsr-creation div.dtsr-modal-foot,
-div.dtsr-creation div.dtsr-confirmation-buttons {
-  text-align: right;
-  margin-top: 1em;
-}
-div.dtsr-confirmation div.dtsr-modal-foot button,
-div.dtsr-confirmation div.dtsr-confirmation-buttons button,
-div.dtsr-creation div.dtsr-modal-foot button,
-div.dtsr-creation div.dtsr-confirmation-buttons button {
-  margin: 0px;
-}
-div.dtsr-confirmation div.dtsr-creation-text,
-div.dtsr-creation div.dtsr-creation-text {
-  text-align: left;
-  padding: 0px;
-  border: none;
-}
-div.dtsr-confirmation div.dtsr-creation-text span,
-div.dtsr-creation div.dtsr-creation-text span {
-  font-size: 20px;
-}
-div.dtsr-confirmation div.dtsr-creation-form div.dtsr-left, div.dtsr-confirmation div.dtsr-creation-form div.dtsr-right,
-div.dtsr-creation div.dtsr-creation-form div.dtsr-left,
-div.dtsr-creation div.dtsr-creation-form div.dtsr-right {
-  display: inline-block;
-  width: 50%;
-}
-div.dtsr-confirmation div.dtsr-creation-form div.dtsr-left,
-div.dtsr-creation div.dtsr-creation-form div.dtsr-left {
-  text-align: right;
-}
-div.dtsr-confirmation div.dtsr-creation-form div.dtsr-right, div.dtsr-confirmation div.dtsr-creation-form div.dtsr-name-row,
-div.dtsr-creation div.dtsr-creation-form div.dtsr-right,
-div.dtsr-creation div.dtsr-creation-form div.dtsr-name-row {
-  text-align: left;
-}
-div.dtsr-confirmation div.dtsr-creation-form div.dtsr-form-row,
-div.dtsr-creation div.dtsr-creation-form div.dtsr-form-row {
-  margin: 0.5em 0;
-}
-div.dtsr-confirmation div.dtsr-creation-form div.dtsr-form-row:first-child,
-div.dtsr-creation div.dtsr-creation-form div.dtsr-form-row:first-child {
-  margin-top: 0;
-}
-div.dtsr-confirmation div.dtsr-creation-form div.dtsr-form-row:last-child,
-div.dtsr-creation div.dtsr-creation-form div.dtsr-form-row:last-child {
-  margin-bottom: 0;
-}
-div.dtsr-confirmation div.dtsr-creation-form div.dtsr-form-row label.dtsr-name-label,
-div.dtsr-creation div.dtsr-creation-form div.dtsr-form-row label.dtsr-name-label {
-  width: 25%;
-  display: inline-block;
-  text-align: right;
-  padding-right: 15px;
-  padding-left: 15px;
-}
-div.dtsr-confirmation div.dtsr-creation-form div.dtsr-form-row input.dtsr-name-input,
-div.dtsr-creation div.dtsr-creation-form div.dtsr-form-row input.dtsr-name-input {
-  width: 66.6%;
-  display: inline-block;
-}
-div.dtsr-confirmation div.dtsr-creation-form div.dtsr-form-row input.dtsr-check-box,
-div.dtsr-creation div.dtsr-creation-form div.dtsr-form-row input.dtsr-check-box {
-  margin-left: 25%;
-  margin-right: 14px;
-  display: inline-block;
-}
-div.dtsr-confirmation div.dtsr-confirmation-text,
-div.dtsr-creation div.dtsr-confirmation-text {
-  text-align: left;
-}
-div.dtsr-confirmation div.dtsr-confirmation-text label.dtsr-name-label,
-div.dtsr-creation div.dtsr-confirmation-text label.dtsr-name-label {
-  width: auto;
-  display: inline-block;
-  text-align: right;
-  padding-right: 15px;
-}
-div.dtsr-confirmation div.dtsr-confirmation-text input.dtsr-name-input,
-div.dtsr-creation div.dtsr-confirmation-text input.dtsr-name-input {
-  width: 66.6%;
-  display: inline-block;
-}
-div.dtsr-confirmation div.dtsr-confirmation-text input.dtsr-check-box,
-div.dtsr-creation div.dtsr-confirmation-text input.dtsr-check-box {
-  margin-left: 33.3%;
-  margin-right: 14px;
-  display: inline-block;
-}
-div.dtsr-confirmation div.dtsr-modal-foot,
-div.dtsr-creation div.dtsr-modal-foot {
-  text-align: right;
-  padding-top: 10px;
-}
-div.dtsr-confirmation span.dtsr-modal-error,
-div.dtsr-creation span.dtsr-modal-error {
-  color: red;
-  font-size: 0.9em;
 }
 
-div.dtsr-creation {
-  top: 10%;
-}
-
-div.dtsr-check-row {
-  padding-top: 0px;
-}
-
-div.dtsr-popover-close {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 22px;
-  height: 22px;
-  text-align: center;
-  border-radius: 3px;
-  cursor: pointer;
-  z-index: 12;
-}
-
-div.dtsr-background {
-  z-index: 2002;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.7);
-  background: radial-gradient(ellipse farthest-corner at center, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.7) 100%);
-}
-
-div.dt-button-collection h3 {
-  text-align: center;
-  margin-top: 4px;
-  margin-bottom: 8px;
-  font-size: 1.5em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-div.dt-button-collection span.dtsr-emptyStates {
-  border-radius: 5px;
-  display: inline-block;
-  line-height: 1.6em;
-  white-space: nowrap;
-  text-align: center;
-  vertical-align: middle;
-  width: 100%;
-  padding-bottom: 7px;
-  padding-top: 3px;
-}
-
-html.dark div.dtsr-confirmation,
-html.dark div.dtsr-creation,
-html[data-bs-theme=dark] div.dtsr-confirmation,
-html[data-bs-theme=dark] div.dtsr-creation {
-  background-color: rgb(33, 37, 41);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-}
-html.dark div.dtsr-confirmation button,
-html.dark div.dtsr-creation button,
-html[data-bs-theme=dark] div.dtsr-confirmation button,
-html[data-bs-theme=dark] div.dtsr-creation button {
-  color: inherit;
-  border: 1px solid rgba(255, 255, 255, 0.175);
-  background-color: rgb(47, 52, 56);
-}
-html.dark div.dtsr-confirmation button:hover,
-html.dark div.dtsr-creation button:hover,
-html[data-bs-theme=dark] div.dtsr-confirmation button:hover,
-html[data-bs-theme=dark] div.dtsr-creation button:hover {
-  background-color: rgb(64, 69, 73);
-}
-
-span.dtsr-check-label {
-  padding-left: 3px;
-}
-
-div.dt-button-collection h3 {
-  margin-top: 8px;
-}
-div.dt-button-collection ul.dropdown-menu {
-  padding-top: 0px;
-}
-div.dt-button-collection ul.dropdown-menu div.dt-btn-split-wrapper {
-  width: 96% !important;
-  margin-left: 4px !important;
-  margin-top: 4px;
-}
-div.dt-button-collection ul.dropdown-menu div.dt-btn-split-wrapper button.btn {
-  width: calc(100% - 32px);
-}
-div.dt-button-collection ul.dropdown-menu div.dt-btn-split-wrapper button.dt-btn-split-drop {
-  width: 32px;
-}
-
-div.dt-button-split-left div.dropdown-menu {
-  padding-left: 4px;
-  padding-right: 4px;
-  padding-top: 0px;
-}
-div.dt-button-split-left div.dropdown-menu button.dt-btn-split-drop-button {
-  background-color: white;
-  border: 1px solid rgb(204, 204, 204);
-  border-radius: 4px;
-  margin-top: 4px;
-}
-div.dt-button-split-left div.dropdown-menu button.dt-btn-split-drop-button:hover {
-  background-color: #f5f5f5;
-}
-
-input.dtsr-input {
-  display: inline-block;
-  width: auto;
-  margin-left: 3px;
+:root {
+  --dtsl-tick_line-height: 5px;
+  --dtsl-tick_margin-top: -6px;
 }
 
 

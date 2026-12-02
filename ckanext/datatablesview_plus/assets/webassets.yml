@@ -15,4 +15,6 @@ main-js:
     - vendor/datatables.js
     - vendor/mark.js
     - vendor/datatables.mark.js
-    - datatablesview_plus.js
+    - data_dictionary_bigtab.js  
+    - data_tables_viewer.js   
+    - data_dictionary_modal.js

@@ -1,137 +1,6 @@
-console.log( 'registering datatable modules');
+// console.log( 'registering datatable data-tables-viewer');
 
-this.ckan.module('data-dictionary-bigtab', function (jQuery) {
-
-  return {
-    initialize: function () {
-      console.log('Data Dictionary BigTab DataTable Init');
-      var callerId = this.el.attr('id');
-      var datatable = jQuery('#' + callerId + ' table').DataTable({ 
-        paging: false,
-        scrollX: true,
-        scrollY: "",
-        scrollCollapse: true,
-        searching: false,
-        info: false,
-        autoWidth: false,
-        columnDefs: [
-          {
-            className: 'dt-desc',
-            targets: 0
-          },
-        ],
-
-        headerCallback: function (thead, data, start, end, display) {
-
-          var api = this.api();
-
-          api.columns().header().each(function (headerElement, index) {
-
-            if( $(headerElement).hasClass('dt-desc') ) {
-              $(headerElement).attr('title','Sort Descending by ' + $(headerElement).text());
-            } else {
-              $(headerElement).attr('title','Sort Ascending by ' + $(headerElement).text());
-            }
-
-            $(headerElement).attr('aria-sort','none');
-            $(headerElement).attr('data-bs-toggle','tooltip');
-            $(headerElement).attr('data-bs-placement','right');
-            $(headerElement).attr('data-bs-custom-class','twdh-tooltip');
-            $(headerElement).addClass( 'twdh-tooltip-span' );
-
-          });
-
-        }
-
-      });
-
-      jQuery('#' + callerId).addClass('js-initialized');
-
-      datatable.on( 'order', function() {
-
-        var order = datatable.order(); 
-        console.log( order[0][1] );
-
-        var th = datatable.column(order[0][0]).header(); 
-
-        if( order[0][1] == 'asc' ) {
-          var new_title = 'Sort Descending by ' + $(th).text();
-          $(th).removeClass('dt-asc');
-          $(th).addClass('dt-desc');
-        } else {
-          var new_title = 'Sort Ascending by ' + $(th).text();
-          $(th).removeClass('dt-desc');
-          $(th).addClass('dt-asc');
-        }
-        $(th).attr('title',new_title);
-        $(th).attr('data-bs-original-title',new_title);
-
-        // const element = document.getElementById(th.id);
-        const element = th;
-        console.log( element );
-        const tooltip = bootstrap.Tooltip.getInstance(element);
-        console.log( tooltip );
-        if( tooltip ) {
-          tooltip._config.title = new_title;
-
-          if (tooltip.tip) {
-            const inner = tooltip.tip.querySelector('.tooltip-inner');
-            if (inner) {
-              inner.textContent = new_title;
-            }
-          }
-          tooltip.update();
-        }
-
-      });
-
-    }
-
-  }
-
-});
-
-$('button[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
-  console.log( 'Big Tab Switch' );
-
-  // Automatically find and adjust any DataTable inside the newly visible tab
-  $.fn.dataTable.tables({ visible: true, api: true }).columns.adjust();
-
-
-});
-
-this.ckan.module('data-dictionary-modal', function (jQuery) {
-
-  return {
-    initialize: function () {
-      console.log('Data Dictionary Modal DataTable Init');
-      /*
-      var datadict = jQuery('#data-dictionary-modal').DataTable({ 
-        paging: false,
-        scrollX: true,
-        scrollY: "",
-        scrollCollapse: true,
-        searching: false,
-        info: false
-          
-      });
-      */
-
-    }
-
-  }
-
-});
-
-$('button[data-bs-toggle="modal"]').on('click', function (e) {
-  console.log( 'Modal Open' );
-    // Automatically find and adjust any DataTable inside the newly visible modal
-    $.fn.dataTable.tables({ visible: true, api: true }).columns.adjust();
-
-});
-
-
-this.ckan.module('datatablesview_plus', function (jQuery) {
+this.ckan.module('data-tables-viewer', function (jQuery) {
 
   // pager variables
   var table_rows_per_page = 1000;
@@ -148,8 +17,8 @@ this.ckan.module('datatablesview_plus', function (jQuery) {
 
       var callerId = this.el.attr('id'); 
 
-      console.log('Data Resource BigTab DataTable Init');
-      console.log( callerId );
+      // console.log('Data Resource BigTab DataTable Init');
+      // console.log( callerId );
       $.fn.dataTable.ext.errMode = 'throw';
       
       // Initialize datatable. To set options on DataTable, use data-attribute 
@@ -160,13 +29,18 @@ this.ckan.module('datatablesview_plus', function (jQuery) {
         mark: true,
 
         // turn on stateSave
-        stateSave: true,
+        // stateSave: true,
+
+        // Turn on sorting arrows
+        ordering: true,
+        tabIndex: 0,
 
         //  column order
         order: [[0, 'asc']],
 
         // disallow column reordering
         colReorder: false,
+
 
         // turn on searchBuilder
         /*
@@ -283,12 +157,14 @@ this.ckan.module('datatablesview_plus', function (jQuery) {
           {
             title: '#',
             width: '20px',
-            targets: 0
+            targets: 0,
+            orderSequence: ['asc', 'desc'] // Don't offer 'return to default order' on default column
           },
 
           // make sure all text is rendered as text in case tables have HTML in them
           {
             targets: '_all',
+            tabIndex: 0,
 
             //  render: DataTable.render.text();
             render: function(data, type, row){
@@ -483,14 +359,18 @@ this.ckan.module('datatablesview_plus', function (jQuery) {
 
         headerCallback: function (thead, data, start, end, display) {
 
+
           // Set up first column that contains sort order ids
           $(thead).find('th').eq(0).html('#');
           $(thead).find('th').eq(0).attr('data-term','Default Order' );
           $(thead).find('th').eq(0).addClass('dt-asc' );
+          $(thead).find('th').attr('tabindex', '0');
 
           // replace column header labels with those from the data dictionary if available
-          // console.log( $('#dtplus_dtprv_wrapper .dataTables_scrollHeadInner table').attr('data-datadictionary') );
-          var datadict = JSON.parse($('#dtplus_dtprv_wrapper .dataTables_scrollHeadInner table').attr('data-datadictionary'));
+          // console.log( $('#dtplus_dtprv_wrapper .dt-scroll-headInner table').attr('data-datadictionary') );
+          var datadict = JSON.parse(
+            $('#dtplus_dtprv_wrapper .dt-scroll-headInner table').attr('data-datadictionary')
+          );
 
           var label = '';
           var column = '';
@@ -539,7 +419,6 @@ this.ckan.module('datatablesview_plus', function (jQuery) {
               $(thead).find('th').eq(i + 1).html(label.replace("twdh_", ""));
             }
 
-
             // Stash the original term as an attribute so that we can use it when exporting data
             $(thead).find('th').eq(i + 1).attr('data-term', datadict[i].id);
 
@@ -547,42 +426,23 @@ this.ckan.module('datatablesview_plus', function (jQuery) {
 
           datatable.columns().header().each(function (headerElement, index) {
 
-
-            $(headerElement).attr('title','Sort Ascending by ' + $(headerElement).attr('data-term'));
-            $(headerElement).attr('aria-sort','none');
+            if( index == 0 ) {
+              /* If we're in the first column it is already sorted ascending */
+              $(headerElement).attr('title','Click to sort Descending');
+            } else {
+              $(headerElement).attr('title','Click to sort Ascending');
+            }
+            
+            // $(headerElement).attr('aria-sort','none');
             $(headerElement).attr('data-bs-toggle','tooltip');
-            $(headerElement).attr('data-bs-placement','right');
+            $(headerElement).attr('data-bs-trigger','focus');
+            $(headerElement).attr('data-bs-placement','top');
             $(headerElement).attr('data-bs-custom-class','twdh-tooltip');
             $(headerElement).addClass( 'twdh-tooltip-span' );
 
 
           });
 
-
-          // set column widths based on information in summary statistics
-          /* This is breaking the way columns render, turning off until we can figure out the problem
-          var data_summary_json = $('#dtprv_wrapper table').attr('data-summary-statistics');
-          if (typeof data_summary_json !== 'undefined' && data_summary_json !== false && data_summary_json !== '' ) {
-            var data_summary = JSON.parse(data_summary_json);
-            $(data_summary).each(function (i) {
-              var column_class = '';
-              if ('type' in data_summary[i] && data_summary[i].type == 'String') {
-                if ('max_length' in data_summary[i]) {
-                  if (data_summary[i].max_length > 1000) {
-                    column_class = 'gt1000';
-                  } else if (data_summary[i].max_length > 500) {
-                    column_class = 'gt500';
-                  } else if (data_summary[i].max_length > 100) {
-                    column_class = 'gt100';
-                  }
-                }
-                if ('field' in data_summary[i] && data_summary[i].field != '') {
-                  $(thead).find('th#' + data_summary[i].field).addClass(column_class);
-                }
-              }
-            });
-          }
-          */
         },
 
         rowCallback: function( row, data ) {
@@ -779,7 +639,7 @@ this.ckan.module('datatablesview_plus', function (jQuery) {
       }
 
       /* Replace built in rotating ellipsis animation with TWDH preferred FontAwesome circle-o-notch animation */
-      $('div.dataTables_processing').html('<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i>');
+      $('div.dt-processing').html('<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i>');
 
       /* 
         Observe iframe body height and post message to parent on resize
@@ -798,22 +658,22 @@ this.ckan.module('datatablesview_plus', function (jQuery) {
               console.log( 'document='+$(document).height() );
               console.log( ".dt-header-wrapper="+$(".dt-header-wrapper").height() );
               console.log( ".dataTables_scrollHead="+$(".dataTables_scrollHead").height() );
-              console.log( ".dataTables_scrollBody.height="+$(".dataTables_scrollBody").height() );
+              console.log( ".dt-scroll-body.height="+$(".dt-scroll-body").height() );
               console.log( $(document).height() - $(".dataTables_scrollHead").height() - $(".dt-header-wrapper").height());
 
 
-              var hasHorizontalScrollbar = $('.dataTables_scrollBody').width() < $('#dtprv')[0].scrollWidth;
-              console.log($('.dataTables_scrollBody').width());
-              console.log($('.dataTables_scrollBody')[0].clientWidth);
+              var hasHorizontalScrollbar = $('.dt-scroll-body').width() < $('#dtprv')[0].scrollWidth;
+              console.log($('.dt-scroll-body').width());
+              console.log($('.dt-scroll-body')[0].clientWidth);
               console.log(hasHorizontalScrollbar);
               */
               /*
-              $(".dataTables_scrollBody").height(
+              $(".dt-scroll-body").height(
                 $(document).height() - $(".dataTables_scrollHead").height() - $(".dt-header-wrapper").height()
                 // $("body").height()
               );
               */
-              $(".dt-wrapper .dataTables_scrollBody").css('max-height', '60vh');
+              $(".dt-wrapper .dt-scroll-body").css('max-height', '60vh');
               
           }
         }
@@ -1043,32 +903,38 @@ this.ckan.module('datatablesview_plus', function (jQuery) {
 
       }
 
+
+      datatable.on( 'order.dt', function() {
+        const tbody = document.querySelector('#dtprv_wrapper tbody');
+        tbody.classList.add('is-sorting');
+    
+        setTimeout(() => {
+          tbody.classList.remove('is-sorting');
+        }, 200);
+      }),
+
       datatable.on( 'order', function() {
-
         var order = datatable.order(); 
-        // console.log( order[0][1] );
-
         var th = datatable.column(order[0][0]).header(); 
-        // console.log( th );
+        var new_title = '';
 
+        console.log( order[0][0] + ' ' + order[0][1] );
         if( order[0][1] == 'asc' ) {
-          var new_title = 'Sort Descending by ' + $(th).attr('data-term');
-          $(th).removeClass('dt-asc');
-          $(th).addClass('dt-desc');
+          var new_title = 'Click to sort Descending';
+        } else if( order[0][1] == 'desc' ) {
+          /* Check to see if we're in the first column aka default order column */
+          if( order[0][0] == 0 ) {
+            new_title = 'Click to sort Ascending';
+          } else {
+            new_title = 'Click to return to Default sort order';
+          }
         } else {
-          var new_title = 'Sort Ascending by ' + $(th).attr('data-term');
-          $(th).removeClass('dt-desc');
-          $(th).addClass('dt-asc');
+          new_title = 'Click to sort Ascending ';
         }
         $(th).attr('title',new_title);
-        $(th).attr('data-bs-original-title',new_title);
-        // $(thead).find('th').eq(i + 1)
 
-        // alert( th.id );
         const element = document.getElementById(th.id);
-        // console.log( element );
         const tooltip = bootstrap.Tooltip.getInstance(element);
-        // console.log( tooltip );
         if( tooltip ) {
           tooltip._config.title = new_title;
 
@@ -1079,6 +945,12 @@ this.ckan.module('datatablesview_plus', function (jQuery) {
             }
           }
           tooltip.update();
+        }
+
+        if( order[0][1] == '' ) {
+          // alert( 'hello' );
+          // $(datatable.column(0).header()).addClass('dt-ordering-asc');
+          datatable.order([0, 'asc']).draw();
         }
 
       });
@@ -1250,3 +1122,25 @@ $(document).on('click', 'a.resource-view-link', function (event) {
   $.fn.dataTable.tables({ visible: true, api: true }).columns.adjust();
 
 });
+
+
+/*
+$(document).on('click', '[data-bs-toggle="tooltip"]', function () {
+  const tooltip = bootstrap.Tooltip.getInstance(this);
+  if (tooltip) {
+    tooltip.hide();
+  }
+});
+*/
+
+document.addEventListener('show.bs.tooltip', function (event) {
+    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+          if (el !== event.target) {
+                  const instance = bootstrap.Tooltip.getInstance(el);
+                  if (instance) {
+                            instance.hide();
+                          }
+                }
+        });
+});
+

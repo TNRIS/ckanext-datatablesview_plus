@@ -26,6 +26,7 @@ table.dataTable
 {
 
   margin-top: 0px !important;
+  border-top: 0px;
 
 }
 
@@ -305,7 +306,7 @@ button:focus-visible,
 */
 
 /*
-.dataTables_scroll
+.dt-scroll
 {
 
   border-right: 1px solid #0D2856;
@@ -314,150 +315,81 @@ button:focus-visible,
 }
 */
 
-/* Don't show sort arrows unless the column is the current sort column or the th is in a hver state */
-#dtprv_wrapper table.dataTable thead > tr > th.sorting:before, 
-#dtprv_wrapper table.dataTable thead > tr > th.sorting:after, 
-#dtprv_wrapper table.dataTable thead > tr > th.sorting_asc:before, 
-#dtprv_wrapper table.dataTable thead > tr > th.sorting_asc:after, 
-#dtprv_wrapper table.dataTable thead > tr > th.sorting_desc:before, 
-#dtprv_wrapper table.dataTable thead > tr > th.sorting_desc:after, 
-#dtprv_wrapper table.dataTable thead > tr > th.sorting_asc_disabled:before, 
-#dtprv_wrapper table.dataTable thead > tr > th.sorting_asc_disabled:after, 
-#dtprv_wrapper table.dataTable thead > tr > th.sorting_desc_disabled:before, 
-#dtprv_wrapper table.dataTable thead > tr > th.sorting_desc_disabled:after,
-#dtprv_wrapper table.dataTable thead > tr > td.sorting:before,
-#dtprv_wrapper table.dataTable thead > tr > td.sorting:after,
-#dtprv_wrapper table.dataTable thead > tr > td.sorting_asc:before,
-#dtprv_wrapper table.dataTable thead > tr > td.sorting_asc:after,
-#dtprv_wrapper table.dataTable thead > tr > td.sorting_desc:before,
-#dtprv_wrapper table.dataTable thead > tr > td.sorting_desc:after,
-#dtprv_wrapper table.dataTable thead > tr > td.sorting_asc_disabled:before,
-#dtprv_wrapper table.dataTable thead > tr > td.sorting_asc_disabled:after,
-#dtprv_wrapper table.dataTable thead > tr > td.sorting_desc_disabled:before,
-#dtprv_wrapper table.dataTable thead > tr > td.sorting_desc_disabled:after, 
-
-div.dtfh-floatingparent table.dataTable thead > tr > th.sorting:before, 
-div.dtfh-floatingparent table.dataTable thead > tr > th.sorting:after, 
-div.dtfh-floatingparent table.dataTable thead > tr > th.sorting_asc:before, 
-div.dtfh-floatingparent table.dataTable thead > tr > th.sorting_asc:after, 
-div.dtfh-floatingparent table.dataTable thead > tr > th.sorting_desc:before, 
-div.dtfh-floatingparent table.dataTable thead > tr > th.sorting_desc:after, 
-div.dtfh-floatingparent table.dataTable thead > tr > th.sorting_asc_disabled:before, 
-div.dtfh-floatingparent table.dataTable thead > tr > th.sorting_asc_disabled:after, 
-div.dtfh-floatingparent table.dataTable thead > tr > th.sorting_desc_disabled:before, 
-div.dtfh-floatingparent table.dataTable thead > tr > th.sorting_desc_disabled:after
-
-
-{
-  opacity: 0;
-  line-height: 1rem;
-  font-size: .9em;
-  right: 10px;
+#dtprv_wrapper tbody {
+    transition: opacity 0.25s ease-in-out;
 }
 
-/* The default unicode arrows don't match in height so we are using these instead */
-
-#dtprv_wrapper table.dataTable thead > tr > th.sorting:before, 
-#dtprv_wrapper table.dataTable thead > tr > th.sorting_asc:before, 
-#dtprv_wrapper table.dataTable thead > tr > th.sorting_desc:before, 
-#dtprv_wrapper table.dataTable thead > tr > th.sorting_asc_disabled:before, 
-#dtprv_wrapper table.dataTable thead > tr > th.sorting_desc_disabled:before,
-#dtprv_wrapper table.dataTable thead > tr > td.sorting:before,
-#dtprv_wrapper table.dataTable thead > tr > td.sorting_asc:before,
-#dtprv_wrapper table.dataTable thead > tr > td.sorting_desc:before,
-#dtprv_wrapper table.dataTable thead > tr > td.sorting_asc_disabled:before,
-#dtprv_wrapper table.dataTable thead > tr > td.sorting_desc_disabled:before,
-
-div.dtfh-floatingparent table.table-bordered thead > tr > th.sorting:before, 
-div.dtfh-floatingparent table.table-bordered thead > tr > th.sorting_asc:before, 
-div.dtfh-floatingparent table.table-bordered thead > tr > th.sorting_desc:before, 
-div.dtfh-floatingparent table.table-bordered thead > tr > th.sorting_asc_disabled:before, 
-div.dtfh-floatingparent table.table-bordered thead > tr > th.sorting_desc_disabled:before
-
-
-{
-  content: "▲";
+#dtprv_wrapper tbody.is-sorting {
+    opacity: 0.25;
 }
 
-#dtprv_wrapper table.dataTable thead > tr > th.sorting:after, 
-#dtprv_wrapper table.dataTable thead > tr > th.sorting_asc:after, 
-#dtprv_wrapper table.dataTable thead > tr > th.sorting_desc:after, 
-#dtprv_wrapper table.dataTable thead > tr > th.sorting_asc_disabled:after, 
-#dtprv_wrapper table.dataTable thead > tr > th.sorting_desc_disabled:after,
-#dtprv_wrapper table.dataTable thead > tr > td.sorting:after,
-#dtprv_wrapper table.dataTable thead > tr > td.sorting_asc:after,
-#dtprv_wrapper table.dataTable thead > tr > td.sorting_desc:after,
-#dtprv_wrapper table.dataTable thead > tr > td.sorting_asc_disabled:after,
-#dtprv_wrapper table.dataTable thead > tr > td.sorting_desc_disabled:after, 
 
-div.dtfh-floatingparent table.table-bordered thead > tr > th.sorting:after, 
-div.dtfh-floatingparent table.table-bordered thead > tr > th.sorting_asc:after, 
-div.dtfh-floatingparent table.table-bordered thead > tr > th.sorting_desc:after, 
-div.dtfh-floatingparent table.table-bordered thead > tr > th.sorting_asc_disabled:after, 
-div.dtfh-floatingparent table.table-bordered thead > tr > th.sorting_desc_disabled:after
+.dt-scroll-body:focus-visible {
 
-{
-  content: "▼";
+  outline: 0.5rem solid var( --twdh-secondary );
+  outline-offset: -0.5rem;
+  border-radius: 0;
+
 }
 
-/* When a column is the sort column, show the dark version of the appropriate arrow */
-#dtprv_wrapper table.dataTable thead > tr > th.sorting_asc:before, 
-#dtprv_wrapper table.dataTable thead > tr > th.sorting_desc:after,
-#dtprv_wrapper table.dataTable thead > tr > td.sorting_asc:before,
-#dtprv_wrapper table.dataTable thead > tr > td.sorting_desc:after, 
+table.dataTable thead > tr > th.dt-orderable-asc:hover, 
+table.dataTable thead > tr > th.dt-orderable-desc:hover {
 
-div.dtfh-floatingparent table.dataTable thead > tr > th.sorting_asc:before, 
-div.dtfh-floatingparent table.dataTable thead > tr > th.sorting_desc:after
+  border-radius: 0;
 
-{
-  opacity: 0.6;
 }
 
-/* WIP Need to set asc/desc sort indicators to show up correctly when tabbed onto */
+.dt-scroll-head table.dataTable thead th:focus,
+.dt-scroll-head table.dataTable thead th:focus-visible
+table.dataTable thead > tr > td.dt-orderable-asc:hover,
+table.dataTable thead > tr > td.dt-orderable-desc:hover {
+  outline: 0.5rem solid var( --twdh-secondary );
+  outline-offset: -0.5rem;
+  border-radius: 0;
+}
+
+.dt-scroll-head table.dataTable thead th {
+    position: relative;
+}
+
+.dt-scroll-head table.dataTable thead th::before {
+  color: #666;
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+}
+
+/* Ascending */
+.dt-scroll-head table.dataTable thead th.dt-ordering-asc::before {
+    content: " ▲";
+}
+
+/* Descending */
+.dt-scroll-head table.dataTable thead th.dt-ordering-desc::before {
+    content: " ▼";
+}
+
+
+
+.dt-scroll-head .twdh-tooltip-span {
+  cursor: pointer !important;
+}
+
 /*
-#dtprv_wrapper table.dataTable thead > tr > th.sorting_desc:focus-visible:after, 
-#dtprv_wrapper table.dataTable thead > tr > td.sorting_asc:focus-visible:before {
-
-  opacity: 1;
-  outline: 2px solid var( twdh-secondary );
+.dt-scroll-head table.dataTable thead th.dt-orderable-desc::after {
+    content: " ▼";
+    color: #666;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    transform: none;
+    top: auto;
+    width: auto;
 
 }
 */
 
-
-/* When hovering over a th with no sort set, show up arrow as dark and down arrow as light */
-#dtprv_wrapper table.dataTable thead > tr > th:hover:before, 
-#dtprv_wrapper table.dataTable thead > tr > td:hover:before,
-
-div.dtfh-floatingparent table.dataTable thead > tr > th:hover:before
-{
-  opacity: 0.6;
-}
-
-#dtprv_wrapper table.dataTable thead > tr > th:hover:after,
-#dtprv_wrapper table.dataTable thead > tr > td:hover:after,
-div.dtfh-floatingparent table.dataTable thead > tr > th:hover:after
-{
-  opacity: 0.125;
-}
-
-/* When hovering over a th that is the current sort order set to ascending, show dark down arrow and light up arrow */
-#dtprv_wrapper table.dataTable thead > tr > th.sorting_desc:hover:after,
-#dtprv_wrapper table.dataTable thead > tr > td.sorting_desc:hover:after,
-
-div.dtfh-floatingparent table.dataTable thead > tr > th.sorting_desc:hover:after
-{
-  opacity: 0.6;
-}
-
-#dtprv_wrapper table.dataTable thead > tr > th.sorting_desc:hover:before, 
-#dtprv_wrapper table.dataTable thead > tr > td.sorting_desc:hover:before, 
-div.dtfh-floatingparent table.dataTable thead > tr > th.sorting_desc:hover:before
-{
-  opacity: 0.126;
-}
-
-.dataTables_scroll {
+.dt-scroll {
 
   /* background: #0D2856; */
   border: 1px solid #0D2856;
@@ -481,7 +413,7 @@ div.dtfh-floatingparent table.dataTable thead > tr > th.sorting_desc:hover:befor
   width: 100% !important;
 
 }
-#data-dictionary-bigtab-wrapper .dataTables_scrollBody {
+#data-dictionary-bigtab-wrapper .dt-scroll-body {
   min-height: 1vh;
   max-height: 60vh;
 }
@@ -495,7 +427,7 @@ div.dtfh-floatingparent  .table-bordered
 
 }
 
-.dataTables_scroll
+.dt-scroll
 {
 
   border-top-width: 1px !important;
@@ -503,17 +435,17 @@ div.dtfh-floatingparent  .table-bordered
 
 }
 
-div.dataTables_scrollHeadInner {
+div.dt-scroll-headInner {
   border-bottom: 2px solid #0D2856;
 }
 
-div.dataTables_scrollHeadInner .table-twdh tr th {
+div.dt-scroll-headInner .table-twdh tr th {
   border-bottom: 0;
 }
 
 
-#dtprv_wrapper div.dataTables_scrollFootInner table.table-bordered tr th:first-child, 
-#dtprv_wrapper div.dataTables_scrollHeadInner table.table-bordered tr th:first-child,
+#dtprv_wrapper div.dt-scrollFootInner table.table-bordered tr th:first-child, 
+#dtprv_wrapper div.dt-scroll-headInner table.table-bordered tr th:first-child,
 div.dtfh-floatingparent table.table-bordered tr th:first-child  
 {
   border-left: 1px solid #0D2856 !important;
@@ -539,8 +471,8 @@ div.dtfh-floatingparent table.table-bordered tr th:last-child
 }
 
 
-#dtprv_wrapper div.dataTables_scrollFootInner table.table-bordered tr th, 
-#dtprv_wrapper div.dataTables_scrollHeadInner table.table-bordered tr th,
+#dtprv_wrapper div.dt-scrollFootInner table.table-bordered tr th, 
+#dtprv_wrapper div.dt-scroll-headInner table.table-bordered tr th,
 div.dtfh-floatingparent table.table-bordered tr th  
 {
 
@@ -631,9 +563,6 @@ div.dtfh-floatingparent table.table-bordered > thead > tr > th
   width: 1rem;
 
 }
-
-
-
 
 .tooltip-main {
   width: 15px;
@@ -728,13 +657,14 @@ box-shadow: 2px 2px 15px rgba(0, 0, 0, 0.1);
 }
 
 /* Remove border and shadow from processing panel */
-div.dataTables_wrapper .dataTables_processing.panel
+div.dt-wrapper .dt-processing.panel
 {
 
   border: 0px;
   box-shadow: none;
   -webkit-box-shadow: none;
-  top: 15rem;
+  top: 10rem;
+  color: #0B7D8E;
 
 
 }
@@ -892,48 +822,6 @@ div.dtsb-searchBuilder div.dtsb-group div.dtsb-logicContainer button.dtsb-clearG
 
 }
 
-/*
-table.dataTable thead > tr > th:first-child.sorting, 
-table.dataTable thead > tr > th:first-child.sorting_asc, 
-table.dataTable thead > tr > th:first-child.sorting_desc, 
-table.dataTable thead > tr > th:first-child.sorting_asc_disabled, 
-table.dataTable thead > tr > th:first-child.sorting_desc_disabled, 
-table.dataTable thead > tr > td:first-child.sorting, 
-table.dataTable thead > tr > td:first-child.sorting_asc, 
-table.dataTable thead > tr > td:first-child.sorting_desc, 
-table.dataTable thead > tr > td:first-child.sorting_asc_disabled, 
-table.dataTable thead > tr > td:first-child.sorting_desc_disabled 
-{
-  cursor: pointer;
-  position: relative;
-  padding-right: 46px;
-}
-*/
-
-table.dataTable thead > tr > th:first-child.sorting:before, 
-table.dataTable thead > tr > th:first-child.sorting:after, 
-table.dataTable thead > tr > th:first-child.sorting_asc:before, 
-table.dataTable thead > tr > th:first-child.sorting_asc:after, 
-table.dataTable thead > tr > th:first-child.sorting_desc:before, 
-table.dataTable thead > tr > th:first-child.sorting_desc:after, 
-table.dataTable thead > tr > th:first-child.sorting_asc_disabled:before, 
-table.dataTable thead > tr > th:first-child.sorting_asc_disabled:after, 
-table.dataTable thead > tr > th:first-child.sorting_desc_disabled:before, 
-table.dataTable thead > tr > th:first-child.sorting_desc_disabled:after, 
-table.dataTable thead > tr > td:first-child.sorting:before, 
-table.dataTable thead > tr > td:first-child.sorting:after, 
-table.dataTable thead > tr > td:first-child.sorting_asc:before, 
-table.dataTable thead > tr > td:first-child.sorting_asc:after, 
-table.dataTable thead > tr > td:first-child.sorting_desc:before, 
-table.dataTable thead > tr > td:first-child.sorting_desc:after, 
-table.dataTable thead > tr > td:first-child.sorting_asc_disabled:before, 
-table.dataTable thead > tr > td:first-child.sorting_asc_disabled:after, 
-table.dataTable thead > tr > td:first-child.sorting_desc_disabled:before, 
-table.dataTable thead > tr > td:first-child.sorting_desc_disabled:after 
-{
-  right: 20px;
-}
-
 div.dtfc-right-top-blocker, div.dtfc-left-top-blocker
 {
 
@@ -1002,7 +890,7 @@ div.dt-button-info > div {
 
 }
 
-.dataTables_scrollHead tr th:first-child {
+.dt-scrollHead tr th:first-child {
 
   /*
   border-radius: 0.8rem 0 0 0;
@@ -1024,7 +912,7 @@ div.dtfc-right-top-blocker, div.dtfc-left-top-blocker {
 
 }
 
-.dataTables_scrollHead table.dataTable.table-twdh {
+.dt-scrollHead table.dataTable.table-twdh {
   border: 0;
   border-radius: 0;
 }
@@ -1036,12 +924,12 @@ div.dtfc-right-top-blocker, div.dtfc-left-top-blocker {
 
 }
 
-.dataTables_scroll {
+.dt-scroll {
   scrollbar-color: var(--twdh-primary) var(--twdh-light);
   overflow: hidden;
 }
 
-.dataTables_scroll:hover {
+.dt-scroll:hover {
   /* Show scrollbar on hover */
   overflow: auto; 
 }
@@ -1052,6 +940,45 @@ div.dtfc-right-top-blocker, div.dtfc-left-top-blocker {
   margin: 2rem;
   color:#0B7D8E;
 }
+
+
+/* We want body rows right aligned but not headers */
+table.dataTable th.dt-type-numeric, 
+table.dataTable th.dt-type-date,
+table.dataTable td.dt-type-date
+{
+  text-align: left;
+}
+
+table.dataTable td.dt-type-numeric,
+table.dataTable td.dt-type-date {
+  white-space: nowrap;
+}
+
+
+/* We have to override this even though it already exists in twdh_theme.css because of the datatables.css stylesheet inbetween */
+
+button:focus-visible {
+  box-shadow: none;
+  -moz-box-shadow: none;
+  -webkit-box-shadow: none;
+}
+
+/* ## Field Focus */
+.form-control:focus,
+input:focus,
+input:focus-visible,
+select:focus,
+select:focus-visible,
+textarea:focus,
+textarea:focus-visible,
+button:focus-visible,
+[contenteditable="true"]:focus {
+  border-radius: 0.8rem;
+  outline: var(--twdh-btn-outline-width) solid var(--twdh-secondary);
+}
+
+
 
 @media (min-width: 0) 
 {

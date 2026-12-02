@@ -16,12 +16,12 @@
     <input type="hidden" id="dtprv_preview_rows" value="{{ resource.get( 'preview_rows' ) }}"/>
     <input type="hidden" id="dtprv_total_record_count" value="{{ resource.get( 'total_record_count' ) }}"/>
     <input type="hidden" id="dtprv_metadata_modified" value="{{ h.dtprv_date(resource.get( 'metadata_modified' ) ) }}"/>  
-    <div class="dt-spinner"><i class="fa fa-spinner fa-spin fa-3x fa-fw"></i><span class="sr-only">Loading...</span></div>
+    <div class="dt-spinner"><i class="fa fa-spinner fa-spin fa-3x fa-fw"></i><span class="sr-only"></span></div>
     <div id="dtprv_wrapper" class="dt-wrapper" style="display: none;">
 
     <table id="dtprv-{{ resource_view.id }}"
       class="table table-twdh"
-      data-module="datatablesview_plus"
+      data-module="data-tables-viewer"
       data-datadictionary='{{ h.datastore_dictionary(resource.id)|tojson }}'
       data-summary-statistics='{{ h.get_resource_summary_statistics( resource.name )|tojson }}'
       data-paging="true"

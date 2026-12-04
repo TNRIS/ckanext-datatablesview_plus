@@ -1,3 +1,136 @@
+console.log( 'registering datatable modules');
+
+this.ckan.module('data-dictionary-bigtab', function (jQuery) {
+
+  return {
+    initialize: function () {
+      console.log('Data Dictionary BigTab DataTable Init');
+      var callerId = this.el.attr('id');
+      var datatable = jQuery('#' + callerId + ' table').DataTable({ 
+        paging: false,
+        scrollX: true,
+        scrollY: "",
+        scrollCollapse: true,
+        searching: false,
+        info: false,
+        autoWidth: false,
+        columnDefs: [
+          {
+            className: 'dt-desc',
+            targets: 0
+          },
+        ],
+
+        headerCallback: function (thead, data, start, end, display) {
+
+          var api = this.api();
+
+          api.columns().header().each(function (headerElement, index) {
+
+            if( $(headerElement).hasClass('dt-desc') ) {
+              $(headerElement).attr('title','Sort Descending by ' + $(headerElement).text());
+            } else {
+              $(headerElement).attr('title','Sort Ascending by ' + $(headerElement).text());
+            }
+
+            $(headerElement).attr('aria-sort','none');
+            $(headerElement).attr('data-bs-toggle','tooltip');
+            $(headerElement).attr('data-bs-placement','right');
+            $(headerElement).attr('data-bs-custom-class','twdh-tooltip');
+            $(headerElement).addClass( 'twdh-tooltip-span' );
+
+          });
+
+        }
+
+      });
+
+      jQuery('#' + callerId).addClass('js-initialized');
+
+      datatable.on( 'order', function() {
+
+        var order = datatable.order(); 
+        console.log( order[0][1] );
+
+        var th = datatable.column(order[0][0]).header(); 
+
+        if( order[0][1] == 'asc' ) {
+          var new_title = 'Sort Descending by ' + $(th).text();
+          $(th).removeClass('dt-asc');
+          $(th).addClass('dt-desc');
+        } else {
+          var new_title = 'Sort Ascending by ' + $(th).text();
+          $(th).removeClass('dt-desc');
+          $(th).addClass('dt-asc');
+        }
+        $(th).attr('title',new_title);
+        $(th).attr('data-bs-original-title',new_title);
+
+        // const element = document.getElementById(th.id);
+        const element = th;
+        console.log( element );
+        const tooltip = bootstrap.Tooltip.getInstance(element);
+        console.log( tooltip );
+        if( tooltip ) {
+          tooltip._config.title = new_title;
+
+          if (tooltip.tip) {
+            const inner = tooltip.tip.querySelector('.tooltip-inner');
+            if (inner) {
+              inner.textContent = new_title;
+            }
+          }
+          tooltip.update();
+        }
+
+      });
+
+    }
+
+  }
+
+});
+
+$('button[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
+  console.log( 'Big Tab Switch' );
+
+  // Automatically find and adjust any DataTable inside the newly visible tab
+  $.fn.dataTable.tables({ visible: true, api: true }).columns.adjust();
+
+
+});
+
+this.ckan.module('data-dictionary-modal', function (jQuery) {
+
+  return {
+    initialize: function () {
+      console.log('Data Dictionary Modal DataTable Init');
+      /*
+      var datadict = jQuery('#data-dictionary-modal').DataTable({ 
+        paging: false,
+        scrollX: true,
+        scrollY: "",
+        scrollCollapse: true,
+        searching: false,
+        info: false
+          
+      });
+      */
+
+    }
+
+  }
+
+});
+
+$('button[data-bs-toggle="modal"]').on('click', function (e) {
+  console.log( 'Modal Open' );
+    // Automatically find and adjust any DataTable inside the newly visible modal
+    $.fn.dataTable.tables({ visible: true, api: true }).columns.adjust();
+
+});
+
+
 this.ckan.module('datatablesview_plus', function (jQuery) {
 
   // pager variables
@@ -13,11 +146,15 @@ this.ckan.module('datatablesview_plus', function (jQuery) {
   return {
     initialize: function () {
 
+      var callerId = this.el.attr('id'); 
+
+      console.log('Data Resource BigTab DataTable Init');
+      console.log( callerId );
       $.fn.dataTable.ext.errMode = 'throw';
       
       // Initialize datatable. To set options on DataTable, use data-attribute 
       // tags in templates/datatables/datatables_view.html
-      var datatable = jQuery('#dtprv').DataTable({
+      var datatable = jQuery('#'+callerId).DataTable({
 
         // turn on search highlighting
         mark: true,
@@ -32,13 +169,16 @@ this.ckan.module('datatablesview_plus', function (jQuery) {
         colReorder: false,
 
         // turn on searchBuilder
+        /*
         searchBuilder: {
           depthLimit: 2,
           liveSearch: true
         },
+        */
 
         // Set language strings
         language: {
+
           emptyTable: 'No matching rows found',
           zeroRecords: 'No matching records found',
           lengthMenu: '_MENU_ rows per page',
@@ -124,9 +264,10 @@ this.ckan.module('datatablesview_plus', function (jQuery) {
         // turn on scroller
         paging: false,
         scrollX: true,
-        scrollY: "60vh",
+        scrollY: "",
         scrollCollapse: true,
 
+        /*
         search: {
 
           "smart": true,
@@ -134,11 +275,13 @@ this.ckan.module('datatablesview_plus', function (jQuery) {
           "return": false
 
         },
+        */
 
         columnDefs: [
 
           // make sure id column on far left stays narrow
           {
+            title: '#',
             width: '20px',
             targets: 0
           },
@@ -146,6 +289,7 @@ this.ckan.module('datatablesview_plus', function (jQuery) {
           // make sure all text is rendered as text in case tables have HTML in them
           {
             targets: '_all',
+
             //  render: DataTable.render.text();
             render: function(data, type, row){
               const regex1 = /T00:00:00$/;
@@ -167,6 +311,7 @@ this.ckan.module('datatablesview_plus', function (jQuery) {
 
         buttons: [
 
+          /*
           {
             extend: 'copy',
             text: '<i class="fa fa-copy" aria-hidden="true"></i> COPY SELECTED',
@@ -245,14 +390,15 @@ this.ckan.module('datatablesview_plus', function (jQuery) {
               
             }
           },
+          */
 
         ],
 
         initComplete: function (settings, json) {
 
-          setup_select_buttons();
-          setup_searchbuilder_buttons();
-          add_advanced_search_button();
+          // setup_select_buttons();
+          // setup_searchbuilder_buttons();
+          // add_advanced_search_button();
 
           // if this is a shared search that is in 'advanced' mode, update the display
           if( is_advancedsearch ) {
@@ -269,8 +415,12 @@ this.ckan.module('datatablesview_plus', function (jQuery) {
   
           }
 
-
-          // console.log( 'initComplete' );
+          // show table
+          // let tableId = this.api().table().node().id;
+          jQuery('#dtprv_wrapper').prev('.dt-spinner').hide(); 
+          jQuery('#dtprv_wrapper').show(); 
+          // adjust columns
+          $.fn.dataTable.tables({ visible: true, api: true }).columns.adjust();
 
         },
 
@@ -316,11 +466,14 @@ this.ckan.module('datatablesview_plus', function (jQuery) {
 
           } else {
 
-            if( dtprv_total_record_count ) {
+
+            // if( dtprv_is_preview ) {
+            if (dtprv_is_preview == 'True') {
               return "Previewing " + start.toLocaleString("en-US") + "-" + end.toLocaleString("en-US") + " of " + dtprv_total_record_count.toLocaleString("en-US") + "  row" + (dtprv_total_record_count != 1 ? 's' : '');
             } else {
 
-              return start.toLocaleString("en-US") + "-" + end.toLocaleString("en-US") + " of " + total.toLocaleString("en-US") + "  row" + (total != 1 ? 's' : '');
+              // return start.toLocaleString("en-US") + "-" + end.toLocaleString("en-US") + " of " + total.toLocaleString("en-US") + "  row" + (total != 1 ? 's' : '');
+              return total.toLocaleString("en-US") + "  row" + (total != 1 ? 's' : '');
 
             }
 
@@ -330,10 +483,14 @@ this.ckan.module('datatablesview_plus', function (jQuery) {
 
         headerCallback: function (thead, data, start, end, display) {
 
-          $(thead).find('th').eq(0).html('');
+          // Set up first column that contains sort order ids
+          $(thead).find('th').eq(0).html('#');
+          $(thead).find('th').eq(0).attr('data-term','Default Order' );
+          $(thead).find('th').eq(0).addClass('dt-asc' );
 
           // replace column header labels with those from the data dictionary if available
-          var datadict = JSON.parse($('#dtprv_wrapper table').attr('data-datadictionary'));
+          // console.log( $('#dtplus_dtprv_wrapper .dataTables_scrollHeadInner table').attr('data-datadictionary') );
+          var datadict = JSON.parse($('#dtplus_dtprv_wrapper .dataTables_scrollHeadInner table').attr('data-datadictionary'));
 
           var label = '';
           var column = '';
@@ -354,6 +511,10 @@ this.ckan.module('datatablesview_plus', function (jQuery) {
               label = escapeHtml( datadict[i].info.label );
               column = escapeHtml( datadict[i].id );
 
+              // If column is unnamed and it has been given a label, use the label as the column
+              if( column == '' || column == 'twdh_' ) {
+                column = label;
+              }
               if (datadict[i].id != datadict[i].info.label) {
                 label = '<div class="dtlabel">' + column + '</div>' + 
                   '<div class="small dim">' + label + '</div>';
@@ -374,15 +535,29 @@ this.ckan.module('datatablesview_plus', function (jQuery) {
             }
 
             if( label != '' ) {
-
-              $(thead).find('th').eq(i + 1).html(label);
-
+              // Remove twdh_ prefix that may be prepended by DP+ on 'unsafe' column headers
+              $(thead).find('th').eq(i + 1).html(label.replace("twdh_", ""));
             }
+
 
             // Stash the original term as an attribute so that we can use it when exporting data
             $(thead).find('th').eq(i + 1).attr('data-term', datadict[i].id);
 
           });
+
+          datatable.columns().header().each(function (headerElement, index) {
+
+
+            $(headerElement).attr('title','Sort Ascending by ' + $(headerElement).attr('data-term'));
+            $(headerElement).attr('aria-sort','none');
+            $(headerElement).attr('data-bs-toggle','tooltip');
+            $(headerElement).attr('data-bs-placement','right');
+            $(headerElement).attr('data-bs-custom-class','twdh-tooltip');
+            $(headerElement).addClass( 'twdh-tooltip-span' );
+
+
+          });
+
 
           // set column widths based on information in summary statistics
           /* This is breaking the way columns render, turning off until we can figure out the problem
@@ -500,8 +675,8 @@ this.ckan.module('datatablesview_plus', function (jQuery) {
 
         dtprv_status = $(
           '<div id="dtprv_status">' +
-          '<p class="warning"><span title="" class="error-icon"></span> ' +
-          'Only the first ' + dtprv_preview_rows.toLocaleString("en-US") + ' rows of this dataset are shown in the data viewer due to storage restrictions. ' +
+          '<p class="warning">' +
+          'Only the first ' + dtprv_preview_rows.toLocaleString("en-US") + ' rows of this dataset are shown in the data viewer due to storage restrictions.<br/>' +
           'Download the full dataset to access all ' + dtprv_total_record_count.toLocaleString("en-US") + ' rows.' +
           '</p>' +
           '</div>'
@@ -602,9 +777,9 @@ this.ckan.module('datatablesview_plus', function (jQuery) {
         }
 
       }
-    
+
       /* Replace built in rotating ellipsis animation with TWDH preferred FontAwesome circle-o-notch animation */
-      $('div.dataTables_processing').html('<i class="fa fa-circle-o-notch fa-spin fa-3x fa-fw"></i>');
+      $('div.dataTables_processing').html('<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i>');
 
       /* 
         Observe iframe body height and post message to parent on resize
@@ -614,11 +789,38 @@ this.ckan.module('datatablesview_plus', function (jQuery) {
         for (const entry of entries) {
           if (entry.contentBoxSize) {
             const contentBoxSize = entry.contentBoxSize[0];
-            window.parent.postMessage({ frameHeight: contentBoxSize.blockSize }, '*');
+            // console.log( entry.contentBoxSize[0] );
+//            window.parent.postMessage({ frameHeight: contentBoxSize.blockSize }, '*');
+
+              /*
+              console.log( 'html='+$("html").height() );
+              console.log( 'body='+$("body").height() );
+              console.log( 'document='+$(document).height() );
+              console.log( ".dt-header-wrapper="+$(".dt-header-wrapper").height() );
+              console.log( ".dataTables_scrollHead="+$(".dataTables_scrollHead").height() );
+              console.log( ".dataTables_scrollBody.height="+$(".dataTables_scrollBody").height() );
+              console.log( $(document).height() - $(".dataTables_scrollHead").height() - $(".dt-header-wrapper").height());
+
+
+              var hasHorizontalScrollbar = $('.dataTables_scrollBody').width() < $('#dtprv')[0].scrollWidth;
+              console.log($('.dataTables_scrollBody').width());
+              console.log($('.dataTables_scrollBody')[0].clientWidth);
+              console.log(hasHorizontalScrollbar);
+              */
+              /*
+              $(".dataTables_scrollBody").height(
+                $(document).height() - $(".dataTables_scrollHead").height() - $(".dt-header-wrapper").height()
+                // $("body").height()
+              );
+              */
+              $(".dt-wrapper .dataTables_scrollBody").css('max-height', '60vh');
+              
           }
         }
       });
-      resizeObserver.observe(document.querySelector("#dtplus_dtprv_wrapper"));
+      // resizeObserver.observe(document.querySelector("#dtplus_dtprv_wrapper"));
+      resizeObserver.observe(document.querySelector("html"));
+  
 
       var selectTimeout;
 
@@ -841,6 +1043,46 @@ this.ckan.module('datatablesview_plus', function (jQuery) {
 
       }
 
+      datatable.on( 'order', function() {
+
+        var order = datatable.order(); 
+        // console.log( order[0][1] );
+
+        var th = datatable.column(order[0][0]).header(); 
+        // console.log( th );
+
+        if( order[0][1] == 'asc' ) {
+          var new_title = 'Sort Descending by ' + $(th).attr('data-term');
+          $(th).removeClass('dt-asc');
+          $(th).addClass('dt-desc');
+        } else {
+          var new_title = 'Sort Ascending by ' + $(th).attr('data-term');
+          $(th).removeClass('dt-desc');
+          $(th).addClass('dt-asc');
+        }
+        $(th).attr('title',new_title);
+        $(th).attr('data-bs-original-title',new_title);
+        // $(thead).find('th').eq(i + 1)
+
+        // alert( th.id );
+        const element = document.getElementById(th.id);
+        // console.log( element );
+        const tooltip = bootstrap.Tooltip.getInstance(element);
+        // console.log( tooltip );
+        if( tooltip ) {
+          tooltip._config.title = new_title;
+
+          if (tooltip.tip) {
+            const inner = tooltip.tip.querySelector('.tooltip-inner');
+            if (inner) {
+              inner.textContent = new_title;
+            }
+          }
+          tooltip.update();
+        }
+
+      });
+
       datatable.on( 'stateSaveParams.dt', function (e, settings, data) {
         
         update_sharesearch_status();
@@ -907,6 +1149,7 @@ this.ckan.module('datatablesview_plus', function (jQuery) {
           callback:         the function to call when elementSelector is found
         */
 
+        /*
         var onMutationsObserved = function (mutations) {
           mutations.forEach(function (mutation) {
             if (mutation.addedNodes.length) {
@@ -923,7 +1166,7 @@ this.ckan.module('datatablesview_plus', function (jQuery) {
         var MutationObserver = window.MutationObserver || window.WebKitMutationObserver;
         var observer = new MutationObserver(onMutationsObserved);
         observer.observe(target, config);
-
+        */
       }
 
       function _getShareSearchUUID( uuid ) {
@@ -979,8 +1222,31 @@ this.ckan.module('datatablesview_plus', function (jQuery) {
           return entityMap[s];
         });
       }
+
+      /*
+      function twdhColSort(event){
+        if( event.data.sort !== undefined ) {
+          console.log('no aria-sort');
+        } else {
+          console.log(event.data.sort);
+        }
+
+      }
+      */
+
+
+   
     }
 
   }
   
+});
+
+$(document).on('click', 'a.resource-view-link', function (event) {
+
+  const targetPaneId = event.target.getAttribute('data-id');
+  // console.log( targetPaneId );
+  $( '#view-' + targetPaneId + ' .dt-wrapper' ).show();
+  $.fn.dataTable.tables({ visible: true, api: true }).columns.adjust();
+
 });

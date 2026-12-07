@@ -44,24 +44,20 @@ this.ckan.module('data-tables-viewer', function (jQuery) {
           },
         },
         
-        // We may want to turn this on? https://datatables.net/reference/option/deferRender
-        deferRender: false,
-
         // turn on scroller
         paging: false,
         scrollX: true,
-        scrollY: "",
-        scrollCollapse: true,
-        fixedColumns: {
-          start: 1
-        },
+        // scrollY: "",
+        // scrollCollapse: true,
+        // autoWidth: false,
+        fixedColumns: true,
 
         columnDefs: [
 
           // make sure id column on far left stays narrow
           {
             title: '#',
-            width: '20px',
+            // width: '20px',
             targets: 0,
             orderSequence: ['asc', 'desc'] // Don't offer 'return to default order' on default column
           },
@@ -99,6 +95,7 @@ this.ckan.module('data-tables-viewer', function (jQuery) {
 
           // adjust columns
           $.fn.dataTable.tables({ visible: true, api: true }).columns.adjust();
+          
 
         },
 
@@ -258,43 +255,23 @@ this.ckan.module('data-tables-viewer', function (jQuery) {
 
       }
 
-      // Detect whether the window is in an iframe
-      /*
-      function _inIframe() {
-        try {
-            return window.self !== window.top;
-        } catch (e) {
-            return true;
-        }
-      }
-      */
-
-      // Detect whether an iframe is from the same origin as the parent window
-      // Returns true if called from a parent window (i.e. not an iframe)
-      /*
-      function _sameOrigin() {
-
-        if( window.self !== window.top ) {
-
-          const self = new URL(document.referrer);
-          const frame = new URL(document.location.href);
-
-          return self.origin === frame.origin;
-
-        } else {
-
-          return true;
-
-        }
-
-      }
-      */
-
       /* Replace built in rotating ellipsis animation with TWDH preferred FontAwesome circle-o-notch animation */
       $('div.dt-processing').html('<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i>');
 
-      var selectTimeout;
-
+      /* 
+        Observe iframe body height and post message to parent on resize
+        window.onmessage in the theme js should catch this and resize the iframe as desired
+      */
+      const resizeObserver = new ResizeObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.contentBoxSize) {
+            const contentBoxSize = entry.contentBoxSize[0];
+            $(".dt-wrapper .dt-scroll-body").css('max-height', '60vh');              
+          }
+        }
+      });
+      resizeObserver.observe(document.querySelector("html"));
+  
       datatable.on( 'order.dt', function() {
         const tbody = document.querySelector('#dtprv_wrapper tbody');
         tbody.classList.add('is-sorting');
@@ -302,6 +279,7 @@ this.ckan.module('data-tables-viewer', function (jQuery) {
         setTimeout(() => {
           tbody.classList.remove('is-sorting');
         }, 200);
+
 
           // Clear aria-sort from all headers
         $(datatable.table().header()).find('th').removeAttr('aria-sort');
@@ -370,6 +348,7 @@ this.ckan.module('data-tables-viewer', function (jQuery) {
           return entityMap[s];
         });
       }
+
    
     }
 
@@ -398,3 +377,4 @@ document.addEventListener('show.bs.tooltip', function (event) {
                 }
         });
 });
+

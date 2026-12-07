@@ -36,27 +36,6 @@ table.dataTable
 
 }
 
-.dt-free-text-search
-{
-
-  margin: 2rem 0;
-
-}
-
-.dt-buttons
-{
-
-  margin: 0 0 2rem;
-
-}
-
-#dtprv_wrapper.form-inline .btn
-{
-
-  margin-left: 0;
-
-}
-
 #dtprv_wrapper .dataTables_length
 {
 
@@ -65,183 +44,9 @@ table.dataTable
 
 }
 
-#dtprv_wrapper .dt-buttons
-{
-
-  float: left;
-  clear: left;
-  
-}
-
-
-#dtprv_wrapper  div.dataTables_paginate {
-
-  float: right;
-
-}
-
 .dataTables_length label::after{
 
   content: ''
-
-}
-
-div.dataTables_wrapper span.select-info, div.dataTables_wrapper span.select-item
-{
-  
-  float: none; 
-
-}
-
-.select-info::before
-{
-  content: ' / ';
-}
-
-.paging_extStyle
-{
-
-  border: 1px solid #0D2856;
-  border-radius: 0.8rem;
-  float: left;
-  padding: .25rem 0.5rem;
-
-}
-
-.paginate_input_box
-{
-
-  border: 0.1rem solid #A5A09C;
-  border-radius: 0.8rem;
-  width: auto;
-  text-align: center;
-  display: block;
-  float: left;
-
-}
-
-.start_row_input_box,
-.end_row_input_box
-{
-
-  width: 3rem;
-  text-align: center;
-  display: block;
-  float: left;
-
-
-}
-
-.range_separator
-{
-
-  display: block;
-  float: left;
-
-}
-
-.form-inline .paginate_input_box,
-.form-inline .start_row_input_box,
-.form-inline .end_row_input_box
-{
-
-  font-size: 1.2rem;
-  padding: 0;
-
-}
-
-.paginate_button
-{
-
-  display: inline-block;
-  /* width: 2rem; */
-  text-align: center;
-  font-size: 2rem;
-  margin: 0 0 0;
-  line-height: 2.2rem;
-  cursor: pointer;
-  display: block;
-  float: left;
-
-}
-
-.paginate_button.disabled
-{
-
-  color: #E0E0E0;
-  cursor: not-allowed;
-
-}
-
-.pagination > .disabled > span, 
-.pagination > .disabled > span:hover, 
-.pagination > .disabled > span:focus, 
-.pagination > .disabled > a, 
-.pagination > .disabled > a:hover, 
-.pagination > .disabled > a:focus 
-{
-
-  color: #E0E0E0;
-
-}
-
-div.dataTables_wrapper div.dataTables_filter
-{
-
-  float: right;
-
-}
-
-div.dataTables_wrapper div.dataTables_filter input
-{
-
-  border: 1px solid #0D2856;
-  border-radius: 0.8rem;
-  font-size: 1.4rem;
-  padding: 0.7rem;
-  width: 100%;
-
-}
-
-.dataTables_filter
-{
-
-  margin-right: 0.1rem;
-
-}
-
-.dataTables_filter label::after{
-
-  content: "";
-  /* prevent border overlap issue */
-  margin-right: .1rem;
-
-}
-
-div.dataTables_wrapper div.dataTables_filter button.dt-search-cancel
-{
-
-  display: none;
-  border: none;
-  position: absolute;
-  right: 1.3rem;
-  top: 0.7rem;
-  background: transparent;
-  font-size: 2rem;
-  border-radius: 1rem;
-  padding: 0;
-
-}
-
-button:focus,
-button:focus-visible,
-[contenteditable="true"]:focus
-{
-  
-  -moz-box-shadow: 0 0 0 0.4rem #D9EEF3;
-  -webkit-box-shadow: 0 0 0 0.4rem #D9EEF3;
-  box-shadow: 0 0 0 0.4rem #D9EEF3;
-  outline: none;
 
 }
 
@@ -260,59 +65,7 @@ button:focus-visible,
 
 }
 
-#sharesearch_status
-{
-
-  font-size: 1.4rem;
-  line-height: 1.8rem;
-  margin: 0;
-
-
-}
-
-#sharesearch_status .notice
-{
-
-  color: #009E89;
-  padding: 1rem 0;
-  
-}
-
-#sharesearch_status .warning
-{
-
-  color: #E23014;
-
-}
-
-#sharesearch_status .reload
-{
-
-  margin-top: 1rem;
-
-}
-
-
 /* OVERRIDES for table layout */
-
-/*
-#dtprv_wrapper table.dataTable
-{
-
-  border-right: 1px solid #ff0000;
-
-}
-*/
-
-/*
-.dt-scroll
-{
-
-  border-right: 1px solid #0D2856;
-  
-
-}
-*/
 
 #dtprv_wrapper tbody {
     transition: opacity 0.25s ease-in-out;
@@ -322,20 +75,9 @@ button:focus-visible,
     opacity: 0.25;
 }
 
-/*
-.dt-scroll-body:focus-visible {
-
-  outline: 0.5rem solid var( --twdh-secondary );
-  outline-offset: -0.5rem;
-  border-radius: 0;
-
-}
-*/
-
 .dt-scroll:has(.dt-scroll-body:focus-visible) {
   outline: 0.25rem solid var( --twdh-secondary );
 }
-
 
 table.dataTable thead > tr > th.dt-orderable-asc:hover, 
 table.dataTable thead > tr > th.dt-orderable-desc:hover {
@@ -343,8 +85,6 @@ table.dataTable thead > tr > th.dt-orderable-desc:hover {
   border-radius: 0;
 
 }
-
-/* .twdh-checkbox-with-label:has(input[type="checkbox"]:focus), */
 
 .dt-scroll-head table.dataTable thead th:has(.dt-column-order:focus),
 .dt-scroll-head table.dataTable thead th:has(.dt-column-order:focus-visible),
@@ -411,6 +151,8 @@ table.dataTable td.dt-type-date div.dt-column-footer {
 .table-twdh.dataTable {
 
   background: #fff;
+  overflow:auto; /* Fixed columns break without this */
+
 }
 
 #data-dictionary-bigtabs,
@@ -420,7 +162,8 @@ table.dataTable td.dt-type-date div.dt-column-footer {
   width: 100% !important;
 
 }
-#data-dictionary-bigtab-wrapper .dt-scroll-body {
+
+.dt-scroll-body {
   min-height: 1vh;
   max-height: 60vh;
 }
@@ -930,18 +673,17 @@ div.dtfc-right-top-blocker, div.dtfc-left-top-blocker {
 #dtprv {
 
   border-radius: 0;
-  /* border-left: 1px solid var(--twdh-primary); */
 
 }
 
 .dt-scroll {
   scrollbar-color: var(--twdh-primary) var(--twdh-light);
-  overflow: hidden;
+  /*overflow: hidden;*/
 }
 
 .dt-scroll:hover {
   /* Show scrollbar on hover */
-  overflow: auto; 
+  /* overflow: auto; */
 }
 
 .dt-spinner {
@@ -986,6 +728,21 @@ button:focus-visible,
   border-radius: 0.8rem;
   outline: var(--twdh-btn-outline-width) solid var(--twdh-secondary);
 }
+
+/* Data Dictionary */
+.data-dictionary table {
+  border-collapse: separate;
+  overflow: hidden;
+}
+
+/*
+.data-dictionary td:nth-child(1),
+.data-dictionary th:nth-child(1),
+.data-dictionary td:nth-child(3),
+.data-dictionary th:nth-child(3) {
+  overflow-wrap: anywhere;
+}
+*/
 
 
 

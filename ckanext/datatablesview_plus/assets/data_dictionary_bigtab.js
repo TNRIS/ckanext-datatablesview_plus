@@ -11,6 +11,9 @@ this.ckan.module('data-dictionary-bigtab', function (jQuery) {
         scrollX: true,
         scrollY: "",
         scrollCollapse: true,
+        fixedColumns: {
+          start: 1
+        },
         searching: false,
         info: false,
         autoWidth: false,
@@ -33,7 +36,7 @@ this.ckan.module('data-dictionary-bigtab', function (jQuery) {
               $(headerElement).attr('title','Sort Ascending by ' + $(headerElement).text());
             }
 
-            $(headerElement).attr('aria-sort','none');
+            // $(headerElement).attr('aria-sort','none');
             $(headerElement).attr('data-bs-toggle','tooltip');
             $(headerElement).attr('data-bs-placement','top');
             $(headerElement).attr('data-bs-custom-class','twdh-tooltip');
@@ -82,8 +85,32 @@ this.ckan.module('data-dictionary-bigtab', function (jQuery) {
           }
           tooltip.update();
         }
+        if( order[0][1] == '' ) {
+          datatable.order([0, 'asc']).draw();
+        }
 
       });
+
+      datatable.on( 'order.dt', function() {
+        const tbody = document.querySelector('#dtprv_wrapper tbody');
+        tbody.classList.add('is-sorting');
+    
+        setTimeout(() => {
+          tbody.classList.remove('is-sorting');
+        }, 200);
+
+
+          // Clear aria-sort from all headers
+        $(datatable.table().header()).find('th').removeAttr('aria-sort');
+
+        // Apply aria-sort to active sorted column(s)
+        datatable.order().forEach(function ([colIdx, dir]) {
+          const th = datatable.column(colIdx).header();
+          $(th).attr('aria-sort', dir === 'asc' ? 'ascending' : 'descending');
+        });
+
+      });
+
 
     }
 

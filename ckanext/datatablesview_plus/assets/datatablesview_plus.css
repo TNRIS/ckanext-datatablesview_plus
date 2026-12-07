@@ -1,7 +1,6 @@
 body {
 
   background: none;
-  /* padding: 0.3rem 0.3rem 0 0; */
   padding: 0;
   min-width: 270px;
 
@@ -323,7 +322,7 @@ button:focus-visible,
     opacity: 0.25;
 }
 
-
+/*
 .dt-scroll-body:focus-visible {
 
   outline: 0.5rem solid var( --twdh-secondary );
@@ -331,6 +330,12 @@ button:focus-visible,
   border-radius: 0;
 
 }
+*/
+
+.dt-scroll:has(.dt-scroll-body:focus-visible) {
+  outline: 0.25rem solid var( --twdh-secondary );
+}
+
 
 table.dataTable thead > tr > th.dt-orderable-asc:hover, 
 table.dataTable thead > tr > th.dt-orderable-desc:hover {
@@ -339,12 +344,15 @@ table.dataTable thead > tr > th.dt-orderable-desc:hover {
 
 }
 
-.dt-scroll-head table.dataTable thead th:focus,
+/* .twdh-checkbox-with-label:has(input[type="checkbox"]:focus), */
+
+.dt-scroll-head table.dataTable thead th:has(.dt-column-order:focus),
+.dt-scroll-head table.dataTable thead th:has(.dt-column-order:focus-visible),
 .dt-scroll-head table.dataTable thead th:focus-visible
 table.dataTable thead > tr > td.dt-orderable-asc:hover,
 table.dataTable thead > tr > td.dt-orderable-desc:hover {
-  outline: 0.5rem solid var( --twdh-secondary );
-  outline-offset: -0.5rem;
+  outline: 0.25rem solid var( --twdh-secondary );
+  outline-offset: -0.25rem;
   border-radius: 0;
 }
 
@@ -359,20 +367,19 @@ table.dataTable thead > tr > td.dt-orderable-desc:hover {
   right: 0.25rem;
 }
 
-/* Ascending */
-.dt-scroll-head table.dataTable thead th.dt-ordering-asc::before {
-    content: " ▲";
-}
-
-/* Descending */
-.dt-scroll-head table.dataTable thead th.dt-ordering-desc::before {
-    content: " ▼";
-}
-
-
-
 .dt-scroll-head .twdh-tooltip-span {
   cursor: pointer !important;
+}
+
+/* Override flex-direction: row-reverse from datatables.css */
+table.dataTable th.dt-type-numeric div.dt-column-header,
+table.dataTable th.dt-type-numeric div.dt-column-footer, table.dataTable th.dt-type-date div.dt-column-header,
+table.dataTable th.dt-type-date div.dt-column-footer,
+table.dataTable td.dt-type-numeric div.dt-column-header,
+table.dataTable td.dt-type-numeric div.dt-column-footer,
+table.dataTable td.dt-type-date div.dt-column-header,
+table.dataTable td.dt-type-date div.dt-column-footer {
+  flex-direction: row;
 }
 
 /*
@@ -814,7 +821,7 @@ div.dtsb-searchBuilder div.dtsb-group div.dtsb-logicContainer button.dtsb-clearG
 
 /* Column Headers and Left Row */
 
-
+/*
 #dtprv_wrapper table.table-bordered tr td.dtfc-fixed-left {
 
   border-right: 20px solid #0D2856;
@@ -831,6 +838,7 @@ div.dtfc-right-top-blocker, div.dtfc-left-top-blocker
   margin-top: 0;
 
 }
+*/
 
 /* Prevent and/or logic box from breaking */
 div.dtsb-searchBuilder div.dtsb-group {
@@ -906,11 +914,13 @@ table.dataTable tfoot tr > .dtfc-fixed-right {
 }
 */
 
+/*
 div.dtfc-right-top-blocker, div.dtfc-left-top-blocker {
 
   border: 0;
 
 }
+*/
 
 .dt-scrollHead table.dataTable.table-twdh {
   border: 0;
@@ -940,7 +950,6 @@ div.dtfc-right-top-blocker, div.dtfc-left-top-blocker {
   margin: 2rem;
   color:#0B7D8E;
 }
-
 
 /* We want body rows right aligned but not headers */
 table.dataTable th.dt-type-numeric, 

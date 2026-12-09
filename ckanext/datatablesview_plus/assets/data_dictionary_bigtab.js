@@ -4,16 +4,27 @@ this.ckan.module('data-dictionary-bigtab', function (jQuery) {
 
   return {
     initialize: function () {
+
       // console.log('Data Dictionary BigTab DataTable Init');
+      //
       var callerId = this.el.attr('id');
+
+      // Throw errors to console instead of as an alert()
+      $.fn.dataTable.ext.errMode = 'throw';
+
       var datatable = jQuery('#' + callerId + ' table').DataTable({ 
+
         paging: false,
+        pageLength: 1000,
+
         scrollX: true,
         scrollY: "",
         scrollCollapse: true,
+
         fixedColumns: {
           start: 1
         },
+
         searching: false,
         info: false,
         autoWidth: false,
@@ -24,16 +35,15 @@ this.ckan.module('data-dictionary-bigtab', function (jQuery) {
           },
         ],
 
-        headerCallback: function (thead, data, start, end, display) {
+        initComplete: function (settings, json) {
 
           var api = this.api();
-
           api.columns().header().each(function (headerElement, index) {
 
             if( index == 0 ) {
-              $(headerElement).attr('title','Activate to sort Descending');
+              $(headerElement).attr('data-bs-original-title','Activate to sort Descending');
             } else {
-              $(headerElement).attr('title','Activate to sort Ascending');
+              $(headerElement).attr('data-bs-original-title','Activate to sort Ascending');
             }
 
             // $(headerElement).attr('aria-sort','none');
@@ -43,6 +53,10 @@ this.ckan.module('data-dictionary-bigtab', function (jQuery) {
             $(headerElement).attr('data-bs-custom-class','twdh-tooltip');
             $(headerElement).addClass( 'twdh-tooltip-span' );
           });
+
+        },
+
+        headerCallback: function (thead, data, start, end, display) {
 
         }
 
@@ -56,25 +70,20 @@ this.ckan.module('data-dictionary-bigtab', function (jQuery) {
         var th = datatable.column(order[0][0]).header(); 
         var new_title = '';
 
-        console.log( th );
-        console.log( order[0][0] + ' ' + order[0][1] );
-        // console.log( order[0] + ':' + order[1] );
         if( order[0][1] == 'asc' ) {
           new_title = 'Activate to sort Descending';
         } else if( order[0][1] == 'desc' ) {
           /* Check to see if we're in the first column aka default order column */
-          console.log( 'hello' );
           if( order[0][0] == 0 ) {
-            console.log( 'world1' );
             new_title = 'Activate to sort Ascending';
           } else {
-            console.log( 'world2' );
             new_title = 'Activate to return to Default sort order';
           }
         } else {
           new_title = 'Activate to sort Ascending ';
         }
-        $(th).attr('title',new_title);
+
+        th.setAttribute('data-bs-original-title', new_title);
 
         const tooltip = bootstrap.Tooltip.getInstance(th);
         if( tooltip ) {
@@ -86,7 +95,6 @@ this.ckan.module('data-dictionary-bigtab', function (jQuery) {
               inner.textContent = new_title;
             }
           }
-          console.log( 'HELLO WORLD' );
           tooltip.update();
         }
         if( order[0][1] == '' ) {

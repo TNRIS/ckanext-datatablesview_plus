@@ -10,8 +10,7 @@ this.ckan.module('data-tables-viewer', function (jQuery) {
 
       var callerId = this.el.attr('id'); 
 
-      // console.log('Data Resource BigTab DataTable Init');
-      // console.log( callerId );
+      // Throw errors to console instead of as an alert()
       $.fn.dataTable.ext.errMode = 'throw';
       
       // Initialize datatable. To set options on DataTable, use data-attribute 
@@ -46,6 +45,7 @@ this.ckan.module('data-tables-viewer', function (jQuery) {
         
         // turn on scroller
         paging: false,
+        pageLength: 1000,
         scrollX: true,
         // scrollY: "",
         // scrollCollapse: true,
@@ -95,7 +95,26 @@ this.ckan.module('data-tables-viewer', function (jQuery) {
 
           // adjust columns
           $.fn.dataTable.tables({ visible: true, api: true }).columns.adjust();
-          
+ 
+          datatable.columns().header().each(function (headerElement, index) {
+
+            if( index == 0 ) {
+              /* If we're in the first column it is already sorted ascending */
+              $(headerElement).attr('data-bs-original-title','Activate to sort Descending');
+            } else {
+              $(headerElement).attr('data-bs-original-title','Activate to sort Ascending');
+            }
+            
+            // $(headerElement).attr('aria-sort','none');
+            $(headerElement).attr('data-bs-toggle','tooltip');
+            $(headerElement).attr('data-bs-trigger','focus');
+            $(headerElement).attr('data-bs-placement','top');
+            $(headerElement).attr('data-bs-custom-class','twdh-tooltip');
+            $(headerElement).addClass( 'twdh-tooltip-span' );
+
+
+          });
+         
 
         },
 
@@ -133,7 +152,6 @@ this.ckan.module('data-tables-viewer', function (jQuery) {
           $(thead).find('th').eq(0).addClass('dt-asc' );
 
           // replace column header labels with those from the data dictionary if available
-          // console.log( $('#dtplus_dtprv_wrapper .dt-scroll-headInner table').attr('data-datadictionary') );
           var datadict = JSON.parse(
             $('#dtplus_dtprv_wrapper .dt-scroll-headInner table').attr('data-datadictionary')
           );
@@ -189,25 +207,6 @@ this.ckan.module('data-tables-viewer', function (jQuery) {
           
             // Stash the original term as an attribute so that we can use it when exporting data
             $(thead).find('th').eq(i + 1).attr('data-term', datadict[i].id);
-
-          });
-
-          datatable.columns().header().each(function (headerElement, index) {
-
-            if( index == 0 ) {
-              /* If we're in the first column it is already sorted ascending */
-              $(headerElement).attr('data-bs-original-title','Activate to sort Descending');
-            } else {
-              $(headerElement).attr('data-bs-original-title','Activate to sort Ascending');
-            }
-            
-            // $(headerElement).attr('aria-sort','none');
-            $(headerElement).attr('data-bs-toggle','tooltip');
-            $(headerElement).attr('data-bs-trigger','focus');
-            $(headerElement).attr('data-bs-placement','top');
-            $(headerElement).attr('data-bs-custom-class','twdh-tooltip');
-            $(headerElement).addClass( 'twdh-tooltip-span' );
-
 
           });
           
@@ -298,7 +297,6 @@ this.ckan.module('data-tables-viewer', function (jQuery) {
         var th = datatable.column(order[0][0]).header(); 
         var new_title = '';
 
-        console.log( order[0][0] + ' ' + order[0][1] );
         if( order[0][1] == 'asc' ) {
           var new_title = 'Activate to sort Descending';
         } else if( order[0][1] == 'desc' ) {
@@ -311,7 +309,8 @@ this.ckan.module('data-tables-viewer', function (jQuery) {
         } else {
           new_title = 'Activate to sort Ascending ';
         }
-        $(th).attr('title',new_title);
+
+        th.setAttribute('data-bs-original-title', new_title);
 
         const tooltip = bootstrap.Tooltip.getInstance(th);
         if( tooltip ) {
@@ -360,7 +359,6 @@ this.ckan.module('data-tables-viewer', function (jQuery) {
 $(document).on('click', 'a.resource-view-link', function (event) {
 
   const targetPaneId = event.target.getAttribute('data-id');
-  // console.log( targetPaneId );
   $( '#view-' + targetPaneId + ' .dt-wrapper' ).show();
   $.fn.dataTable.tables({ visible: true, api: true }).columns.adjust();
 

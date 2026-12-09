@@ -293,13 +293,14 @@ this.ckan.module('data-tables-viewer', function (jQuery) {
       }),
 
       datatable.on( 'order', function() {
+
         var order = datatable.order(); 
         var th = datatable.column(order[0][0]).header(); 
         var new_title = '';
 
         console.log( order[0][0] + ' ' + order[0][1] );
         if( order[0][1] == 'asc' ) {
-          var new_title = 'Actvate to sort Descending';
+          var new_title = 'Activate to sort Descending';
         } else if( order[0][1] == 'desc' ) {
           /* Check to see if we're in the first column aka default order column */
           if( order[0][0] == 0 ) {
@@ -312,8 +313,7 @@ this.ckan.module('data-tables-viewer', function (jQuery) {
         }
         $(th).attr('title',new_title);
 
-        const element = document.getElementById(th.id);
-        const tooltip = bootstrap.Tooltip.getInstance(element);
+        const tooltip = bootstrap.Tooltip.getInstance(th);
         if( tooltip ) {
           tooltip._config.title = new_title;
 

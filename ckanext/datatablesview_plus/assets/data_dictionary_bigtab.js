@@ -19,8 +19,8 @@ this.ckan.module('data-dictionary-bigtab', function (jQuery) {
         autoWidth: false,
         columnDefs: [
           {
-            className: 'dt-desc',
-            targets: 0
+            targets: 0,
+            orderSequence: ['asc', 'desc'] // Don't offer 'return to default order' on default column
           },
         ],
 
@@ -30,18 +30,18 @@ this.ckan.module('data-dictionary-bigtab', function (jQuery) {
 
           api.columns().header().each(function (headerElement, index) {
 
-            if( $(headerElement).hasClass('dt-desc') ) {
-              $(headerElement).attr('title','Sort Descending by ' + $(headerElement).text());
+            if( index == 0 ) {
+              $(headerElement).attr('title','Activate to sort Descending');
             } else {
-              $(headerElement).attr('title','Sort Ascending by ' + $(headerElement).text());
+              $(headerElement).attr('title','Activate to sort Ascending');
             }
 
             // $(headerElement).attr('aria-sort','none');
             $(headerElement).attr('data-bs-toggle','tooltip');
+            $(headerElement).attr('data-bs-trigger','focus');
             $(headerElement).attr('data-bs-placement','top');
             $(headerElement).attr('data-bs-custom-class','twdh-tooltip');
             $(headerElement).addClass( 'twdh-tooltip-span' );
-
           });
 
         }
@@ -53,27 +53,30 @@ this.ckan.module('data-dictionary-bigtab', function (jQuery) {
       datatable.on( 'order', function() {
 
         var order = datatable.order(); 
-        // console.log( order[0][1] );
-
         var th = datatable.column(order[0][0]).header(); 
+        var new_title = '';
 
+        console.log( th );
+        console.log( order[0][0] + ' ' + order[0][1] );
+        // console.log( order[0] + ':' + order[1] );
         if( order[0][1] == 'asc' ) {
-          var new_title = 'Sort Descending by ' + $(th).text();
-          $(th).removeClass('dt-asc');
-          $(th).addClass('dt-desc');
+          new_title = 'Activate to sort Descending';
+        } else if( order[0][1] == 'desc' ) {
+          /* Check to see if we're in the first column aka default order column */
+          console.log( 'hello' );
+          if( order[0][0] == 0 ) {
+            console.log( 'world1' );
+            new_title = 'Activate to sort Ascending';
+          } else {
+            console.log( 'world2' );
+            new_title = 'Activate to return to Default sort order';
+          }
         } else {
-          var new_title = 'Sort Ascending by ' + $(th).text();
-          $(th).removeClass('dt-desc');
-          $(th).addClass('dt-asc');
+          new_title = 'Activate to sort Ascending ';
         }
         $(th).attr('title',new_title);
-        $(th).attr('data-bs-original-title',new_title);
 
-        // const element = document.getElementById(th.id);
-        const element = th;
-        // console.log( element );
-        const tooltip = bootstrap.Tooltip.getInstance(element);
-        // console.log( tooltip );
+        const tooltip = bootstrap.Tooltip.getInstance(th);
         if( tooltip ) {
           tooltip._config.title = new_title;
 
@@ -83,6 +86,7 @@ this.ckan.module('data-dictionary-bigtab', function (jQuery) {
               inner.textContent = new_title;
             }
           }
+          console.log( 'HELLO WORLD' );
           tooltip.update();
         }
         if( order[0][1] == '' ) {
@@ -92,7 +96,7 @@ this.ckan.module('data-dictionary-bigtab', function (jQuery) {
       });
 
       datatable.on( 'order.dt', function() {
-        const tbody = document.querySelector('#dtprv_wrapper tbody');
+        const tbody = document.querySelector('#DataTables_Table_0_wrapper tbody');
         tbody.classList.add('is-sorting');
     
         setTimeout(() => {
@@ -116,6 +120,17 @@ this.ckan.module('data-dictionary-bigtab', function (jQuery) {
 
   }
 
+});
+
+document.addEventListener('show.bs.tooltip', function (event) {
+    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+          if (el !== event.target) {
+                  const instance = bootstrap.Tooltip.getInstance(el);
+                  if (instance) {
+                            instance.hide();
+                          }
+                }
+        });
 });
 
 $('button[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {

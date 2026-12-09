@@ -1,13 +1,13 @@
 main-css:
-  filters: cssmin
-  output: datapreview/%(version)s_main.css
+  filters: rcssmin
+  output: datatablesplus_view/%(version)s_main.css
   contents:
     - vendor/datatables.css
     - vendor/datatables.mark.css
     - datatablesview_plus.css
 main-js:
   filters: rjsmin
-  output: datapreview/%(version)s_main.js
+  output: datatablesplus_view/%(version)s_main.js
   extra:
     preload:
       - base/main
